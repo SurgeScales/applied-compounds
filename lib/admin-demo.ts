@@ -3,9 +3,9 @@
    before operating a real store. Amounts in admin inventory/orders are dollars; catalog,
    storefront orders, protection and affiliate balances use integer cents. */
 import {brand} from '@/config/brand';
-import {products,baseProductDetails,publishedCatalog,featuredRank} from './catalog';
+import {products,baseProductDetails,publishedCatalog,featuredRank,Product} from './catalog';
 import {stockKey,stockOf,normalizeCart} from './commerce';
-import {basePrices,applyDemoSettings} from './demo-settings';
+import {basePrices,applyDemoSettings,slugFromName} from './demo-settings';
 import {ALL_PERMISSIONS} from './admin-types';
 type Row=Record<string,any>; // Legacy screen DTO boundary, validated on every mutation below.
 const OWNER='owner@example.invalid';
@@ -106,6 +106,52 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
    let saved=0,removed=0;
    for(const u of body.updates??[]){const key=stockKey(u.slug,u.unitSize);if(basePrices[key]===undefined)fail('Unknown catalog variant.');if(u.priceCents===null){delete a.prices[key];removed++;}else{const n=numeric(u.priceCents,'Price',true);if(n<=0)fail('Price must be greater than zero.');a.prices[key]=n;saved++;}}
    commit(data);return response({rows:priceRows(data),saved,removed});
+  }
+  if(route==='catalog-products'){
+   if(method==='GET')return response({custom:a.customProducts??[],hidden:a.hiddenProducts??[]});
+   if(method==='POST'){
+    if(!(options.body instanceof FormData))fail('Enter the material details.');
+    const f=options.body as FormData,value=(key:string)=>String(f.get(key)||'').trim();
+    const name=value('name'),category=value('category'),description=value('description');
+    if(name.length<2||name.length>120)fail('Material name must be between 2 and 120 characters.');
+    if(!['Single compounds','Blends','Solutions'].includes(category))fail('Choose a material category.');
+    if(description.length<5)fail('Add a short description.');
+    let variants:{size:string;price:number;stock:number}[];
+    try{variants=JSON.parse(value('variants')||'[]');}catch{return fail('Invalid vial presentations.');}
+    if(!Array.isArray(variants)||!variants.length)fail('Add at least one vial size.');
+    variants=variants.map(v=>{const size=String(v.size||'').trim();if(!size)fail('Every presentation needs a size.');const price=numeric(v.price,'Price',true);const stock=numeric(v.stock,'Stock',true);if(price<=0)fail('Price must be greater than zero.');return {size,price,stock};});
+    const slug=slugFromName(name);if(!slug)fail('Choose a name that produces a valid URL.');
+    if(products.some(p=>[p.id,p.slug,...(p.aliases??[])].includes(slug)))fail('That name produces a URL already in use. Choose a different name.');
+    const id='custom-'+slug+'-'+uid().slice(0,6);
+    const used=new Set(products.map(p=>p.code));let n=products.length+1,code=`AC-${String(n).padStart(3,'0')}`;while(used.has(code)){n++;code=`AC-${String(n).padStart(3,'0')}`;}
+    let image='/images/reference-vial.webp';
+    const file=f.get('image');
+    if(file instanceof File&&file.size){
+     if(file.size>2000000)fail('Choose an image smaller than 2 MB.');
+     if(!file.type.startsWith('image/'))fail('Choose an image file.');
+     image=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Unable to read the image.'));reader.readAsDataURL(file);});
+    }
+    const product:Product={id,slug,aliases:[],name,category,description,variants,image,imageSize:variants[0]?.size??null,eligible:true,code};
+    a.customProducts=[...(a.customProducts??[]),product];
+    for(const v of variants){const sku=`${code}-${v.size.replace(/[^a-zA-Z0-9]+/g,'')}`;a.inventory.push({_id:sku,name,dose:v.size,unit:'vial',sku,category,price:v.price/100,cost:round(v.price*.0035),stock:v.stock,minStock:5,leadDays:7,notes:'Added from the admin workspace.',catalogSlug:id,catalogUnitSize:v.size});}
+    commit(data);return response({product});
+   }
+   if(method==='PATCH'){
+    const id=body.id;if(!products.some(p=>p.id===id))fail('Unknown material.');
+    const hidden=new Set<string>(a.hiddenProducts??[]);
+    if(body.hidden)hidden.add(id);else hidden.delete(id);
+    a.hiddenProducts=[...hidden];commit(data);return response({ok:true});
+   }
+   if(method==='DELETE'){
+    const id=body.id||url.searchParams.get('id');
+    const custom=(a.customProducts??[]).find((p:Product)=>p.id===id);if(!custom)fail('Only materials added in this workspace can be removed. Hide others instead.');
+    if(allOrders(data).some(o=>!o.voided&&o.items.some((l:Row)=>l.catalogSlug===id)))fail('This material is used by an active order. Hide it instead of removing it.');
+    a.customProducts=(a.customProducts??[]).filter((p:Product)=>p.id!==id);
+    a.inventory=a.inventory.filter((row:Row)=>row.catalogSlug!==id);
+    a.hiddenProducts=(a.hiddenProducts??[]).filter((hid:string)=>hid!==id);
+    commit(data);return response({ok:true});
+   }
+   fail('Unsupported catalog product operation.');
   }
   if(route==='orders'){
    if(method==='GET'){const search=(url.searchParams.get('search')||'').toLowerCase(),orders=allOrders(data).filter(o=>within(o.createdAt,url.searchParams.get('range')||'all')&&JSON.stringify([o.customer,o.note,o.orderRef,o.channel]).toLowerCase().includes(search));const active=orders.filter(o=>!o.voided),total=round(active.reduce((n,o)=>n+o.total,0));return response({orders,total,grossTotal:total,netTotal:total,processingFees:0});}

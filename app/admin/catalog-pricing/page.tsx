@@ -4,7 +4,8 @@ import { adminDemoRequest } from "@/lib/admin-demo";
 import { useEffect, useMemo, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ProductIdentityEditor,ExportCatalogChanges } from '@/components/admin/ProductIdentityEditor';
-import { DollarSign, RotateCcw, Save, Search } from "lucide-react";
+import { AddProductModal } from '@/components/admin/AddProductModal';
+import { DollarSign, Eye, EyeOff, Plus, RotateCcw, Save, Search } from "lucide-react";
 
 interface PriceRow {
   slug: string;
@@ -53,21 +54,37 @@ export default function CatalogPricingPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const [showAdd, setShowAdd] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
 
   const rowKey = (row: PriceRow) => `${row.slug}::${row.unitSize}`;
 
   const load = () => {
     setLoading(true);
-    adminDemoRequest("/api/admin/catalog-pricing")
-      .then((r) => r.json())
-      .then((d) => {
-        setRows(d.rows ?? []);
+    Promise.all([
+      adminDemoRequest("/api/admin/catalog-pricing").then((r) => r.json()),
+      adminDemoRequest("/api/admin/catalog-products").then((r) => r.json()),
+    ])
+      .then(([pricing, catalogProducts]) => {
+        setRows(pricing.rows ?? []);
         setEdited({});
+        setHiddenIds(catalogProducts.hidden ?? []);
       })
       .finally(() => setLoading(false));
   };
 
   useEffect(load, []);
+
+  async function toggleHidden(slug: string, hidden: boolean) {
+    setTogglingId(slug);
+    const res = await adminDemoRequest("/api/admin/catalog-products", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: slug, hidden }),
+    });
+    if (res.ok) load(); else setTogglingId(null);
+  }
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -189,16 +206,28 @@ export default function CatalogPricingPage() {
               className={`${inputClass} pl-9`}
             />
           </div>
-          <button
-            type="button"
-            onClick={save}
-            disabled={saving || pendingCount === 0}
-            className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg bg-blue-600 [--admin-on-surface:white] hover:bg-blue-500 disabled:opacity-40 disabled:hover:bg-blue-600 [--admin-on-surface:white] text-xs font-medium text-[var(--admin-on-surface)] transition-colors"
-          >
-            <Save size={14} />
-            {saving ? "Saving…" : `Save changes${pendingCount ? ` (${pendingCount})` : ""}`}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowAdd(true)}
+              className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg border border-[#ebe6dc] text-xs font-medium text-slate-700 hover:bg-[#f6f3ee] transition-colors"
+            >
+              <Plus size={14} />
+              Add material
+            </button>
+            <button
+              type="button"
+              onClick={save}
+              disabled={saving || pendingCount === 0}
+              className="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg bg-blue-600 [--admin-on-surface:white] hover:bg-blue-500 disabled:opacity-40 disabled:hover:bg-blue-600 [--admin-on-surface:white] text-xs font-medium text-[var(--admin-on-surface)] transition-colors"
+            >
+              <Save size={14} />
+              {saving ? "Saving…" : `Save changes${pendingCount ? ` (${pendingCount})` : ""}`}
+            </button>
+          </div>
         </div>
+
+        {showAdd ? <AddProductModal onClose={() => setShowAdd(false)} onCreated={load} /> : null}
 
         {message ? (
           <p className="text-xs text-emerald-700">{message}</p>
@@ -208,15 +237,27 @@ export default function CatalogPricingPage() {
           <p className="text-xs text-slate-500">Loading catalog prices…</p>
         ) : (
           <div className="space-y-4">
-            {groups.map(([label, groupRows]) => (
+            {groups.map(([label, groupRows]) => {
+              const isHidden = hiddenIds.includes(label);
+              return (
               <section
                 key={label}
-                className="rounded-xl border border-[#ebe6dc] bg-[#ffffff]/60 overflow-hidden"
+                className={`rounded-xl border border-[#ebe6dc] bg-[#ffffff]/60 overflow-hidden ${isHidden ? "opacity-60" : ""}`}
               >
                 <div className="px-4 py-3 border-b border-[#ebe6dc] flex items-center gap-2">
                   <DollarSign size={14} className="text-blue-700" />
                   <h2 className="text-sm font-semibold text-slate-800">{groupRows[0].name}</h2>
                   <span className="text-[10px] text-slate-500">Reference Material</span>
+                  {isHidden ? <span className="text-[10px] text-amber-700 font-medium">Hidden from storefront</span> : null}
+                  <button
+                    type="button"
+                    onClick={() => toggleHidden(label, !isHidden)}
+                    disabled={togglingId === label}
+                    className="ml-auto inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-[#ebe6dc] text-[11px] text-slate-600 hover:bg-[#f6f3ee] disabled:opacity-40"
+                  >
+                    {isHidden ? <Eye size={12} /> : <EyeOff size={12} />}
+                    {isHidden ? "Restore" : "Hide"}
+                  </button>
                 </div>
                 <ProductIdentityEditor id={groupRows[0].slug} name={groupRows[0].name} urlSlug={groupRows[0].urlSlug} onSaved={detail=>setRows(current=>current.map(row=>row.slug===detail.id?{...row,name:detail.name,shortName:detail.name,urlSlug:detail.urlSlug}:row))}/>
                 <div className="divide-y divide-[#ebe6dc]">
@@ -270,7 +311,8 @@ export default function CatalogPricingPage() {
                   })}
                 </div>
               </section>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

@@ -15,6 +15,14 @@ products.push({id:'tesamorelin-ipamorelin',name:'Tesamorelin + Ipamorelin',categ
 products.push({id:'bac-water',name:'BAC Water',category:'Laboratory essentials',description:'Optional laboratory accessory. Follow the accompanying documentation for appropriate research handling.',variants:[{size:'10mL',price:1899,stock:50}],image:'/images/reference-vial.webp',imageSize:null,eligible:false,code:'PG-035',addon:true});
 for(const [id,image] of [['retatrutide-reference-material','pg-rt'],['tirzepatide-reference-material','pg-trz']]){const product=products.find(p=>p.id===id)!;product.image='/images/'+image+'.webp';product.imageSize='10mg';product.description='Reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.';}
 export const catalog = products.filter(p=>!p.addon);
+let injectedCustomIds=new Set<string>();
+/** Keeps `products`/`catalog` in sync with browser-admin-added products and hidden (delisted) ids. Mutates in place so existing imports see the change. */
+export function syncCustomCatalog(customProducts:Product[]=[],hiddenIds:string[]=[]){
+ for(const id of injectedCustomIds){if(!customProducts.some(p=>p.id===id)){const i=products.findIndex(p=>p.id===id);if(i>=0)products.splice(i,1);}}
+ injectedCustomIds=new Set(customProducts.map(p=>p.id));
+ for(const cp of customProducts){const i=products.findIndex(p=>p.id===cp.id);if(i>=0)products[i]=cp;else products.push(cp);}
+ catalog.length=0;catalog.push(...products.filter(p=>!p.addon&&!hiddenIds.includes(p.id)));
+}
 export const featuredIds = [ghk.id,'retatrutide-reference-material','tirzepatide-reference-material'];
 export const featured = featuredIds.map(id=>products.find(p=>p.id===id)!);
 export const featuredRank=(id:string)=>{const index=featuredIds.indexOf(id);return index<0?999:index;};
