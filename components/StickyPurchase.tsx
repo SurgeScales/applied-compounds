@@ -24,9 +24,8 @@ export function StickyPurchase({ anchor, name, size, quantity, total, available,
     return () => observer.disconnect();
   }, [anchor]);
 
-  if (!visible) return null;
   return (
-    <aside className="sticky-purchase" aria-label="Your selected material">
+    <aside className="sticky-purchase" data-visible={visible || undefined} inert={!visible} aria-label="Your selected material">
       <a href="#product-selection" className="sticky-material" aria-label="Review size and quantity">
         <strong>{name}</strong>
         <span>{size} · {quantity} {quantity === 1 ? 'vial' : 'vials'} <ArrowUpRight size={11} /></span>

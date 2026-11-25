@@ -8,6 +8,7 @@ import { catalog, featured } from '@/lib/catalog';
 import { ButtonLink, Mark } from './Shared';
 import { ProductCard } from './Catalog';
 import { BundleGrid, FAQ } from './Pages';
+import { Reveal } from './Reveal';
 
 const categories = ['Featured', 'Single compounds', 'Blends', 'Solutions'];
 
@@ -52,7 +53,7 @@ export function Home() {
       <div className="ed-shop-bottom"><span>Choose any size to see its price, including sold-out presentations.</span><Link href={category === 'Featured' ? '/products' : '/products?category=' + encodeURIComponent(category)} className="text-link">{category === 'Featured' ? 'View all materials' : 'View all ' + category.toLowerCase()}<ArrowRight size={18}/></Link></div>
     </section>
 
-    <section className="ed-documentation">
+    <Reveal><section className="ed-documentation">
       <div className="container ed-document-grid">
         <figure className="ed-document-image"><img src="/images/editorial-documentation.webp" width="1200" height="896" loading="lazy" alt="Applied Compounds GHK-Cu vial alongside a paper notebook and navy document folio"/><figcaption>THE DETAILS MATTER / APPLIED COMPOUNDS</figcaption></figure>
         <div className="ed-document-copy"><p className="eyebrow">03 / KNOW YOUR MATERIAL</p><h2>Good research<br/>starts with<br/><em>clear information.</em></h2><p>Look beyond the label. Explore the presentation and find the documentation for your material and lot, all from the product page.</p>
@@ -60,24 +61,24 @@ export function Home() {
           <ButtonLink href="/documentation">Explore the document library</ButtonLink>
         </div>
       </div>
-    </section>
+    </section></Reveal>
 
-    <section className="ed-rewards" id="research-rewards">
+    <Reveal><section className="ed-rewards" id="research-rewards">
       <div className="container ed-reward-grid"><div><p className="eyebrow"><Gift size={17}/> THE APPLIED COMPOUNDS EXTRA</p><h2>More to explore.<br/><em>On us.</em></h2><p>Your compounds. Your choice. Unlock up to three complimentary vials as you build your cart.</p><Link href="/products" className="text-link">Build your selection <ArrowRight size={18}/></Link></div>
         <div><div className="ed-reward-levels">{[[200,1],[350,2],[500,3]].map(([amount,count]) => <div key={amount}><span className="ed-level-label">SPEND ${amount}</span><strong>{count}<small>{count === 1 ? 'free vial' : 'free vials'}</small></strong><span className="ed-level-line"/><p>{count === 1 ? 'Your first extra.' : count === 2 ? 'A little more possibility.' : 'The complete reward.'}</p></div>)}</div><p className="ed-reward-terms">Paid merchandise before discounts. Maximum 3 free vials per order. Select eligible, available compounds and sizes in your cart. Solutions and accessories excluded.</p></div>
       </div><div className="ed-reward-mark" aria-hidden="true"><Mark/></div>
-    </section>
+    </section></Reveal>
 
-    <section className="container ed-collections">
+    <Reveal><section className="container ed-collections">
       <div className="ed-collection-intro"><div><p className="eyebrow">04 / CONSIDERED TOGETHER</p><h2>Build a collection<br/><em>around your work.</em></h2><p>Explore ready-made selections of individually supplied reference materials. Review each compound, size, and price before adding the set.</p><ButtonLink href="/bundles" secondary>Explore the collections</ButtonLink></div><figure><img src="/images/editorial-packaging.webp" width="1200" height="896" loading="lazy" alt="Applied Compounds presentation box with a navy insert and reference material vials"/><figcaption>APPLIED COMPOUNDS PACKAGING CONCEPT · MATERIALS SOLD AS LISTED</figcaption></figure></div>
       <BundleGrid limit={2}/>
-    </section>
+    </section></Reveal>
 
-    <section className="ed-service"><div className="container"><div className="ed-section-heading"><div><p className="eyebrow">05 / A MORE CONSIDERED EXPERIENCE</p><h2>The details, taken care of.</h2></div><Link href="/contact" className="text-link">We're here to help <ArrowUpRight size={17}/></Link></div><div className="ed-service-grid">
+    <Reveal><section className="ed-service"><div className="container"><div className="ed-section-heading"><div><p className="eyebrow">05 / A MORE CONSIDERED EXPERIENCE</p><h2>The details, taken care of.</h2></div><Link href="/contact" className="text-link">We're here to help <ArrowUpRight size={17}/></Link></div><div className="ed-service-grid">
       <Link href="/legal/shipping"><Package/><span className="ed-service-number">01</span><h3>Shipping made clear.</h3><p>Complimentary shipping from $150. Review shipping costs in your cart before checkout.</p><span className="text-link">Shipping details <ArrowUpRight size={17}/></span></Link>
       <Link href="/cart"><ShieldCheck/><span className="ed-service-number">02</span><h3>Your choice of protection.</h3><p>Add optional shipping protection in your cart: $6.99 plus 5% of the order total before protection.</p><span className="text-link">View your cart <ArrowUpRight size={17}/></span></Link>
       <Link href="/account"><UserRound/><span className="ed-service-number">03</span><h3>Everything within reach.</h3><p>Your latest order, selected materials, and saved details. A simple home for your research account.</p><span className="text-link">Your account <ArrowUpRight size={17}/></span></Link>
-    </div></div></section>
-    <FAQ/>
+    </div></div></section></Reveal>
+    <Reveal><FAQ/></Reveal>
   </div>;
 }

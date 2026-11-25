@@ -33,6 +33,6 @@ export function StoreProvider({children}:{children:ReactNode}) {
     setData(d=>{const stock={...d.stock};for(const l of lines)stock[stockKey(l.id,l.size)]=Math.max(0,stockOf(l.id,l.size,stock)-l.quantity);return {...d,orders:[result,...d.orders],cart:[],stock,coupon:'',protection:false,address};});setCartOpen(false);return number;
   };
   const request=(kind:string,subject:string,email:string)=>setData(d=>({...d,requests:[{id:crypto.randomUUID(),kind,subject,email,date:new Date().toISOString()},...d.requests]}));
-  return <Store.Provider value={{data,ready,storageWarning,cartOpen,setCartOpen,toast,notify:setToast,patch,add,quantity,toggleSaved,setStock,order,request,reset:()=>{applyDemoSettings({});setData(empty);setToast('Local demo data cleared.');}}}>{children}<div className="toast" role="status" aria-live="polite">{toast}</div></Store.Provider>;
+  return <Store.Provider value={{data,ready,storageWarning,cartOpen,setCartOpen,toast,notify:setToast,patch,add,quantity,toggleSaved,setStock,order,request,reset:()=>{applyDemoSettings({});setData(empty);setToast('Local demo data cleared.');}}}>{children}<div className="toast" data-visible={toast ? '' : undefined} role="status" aria-live="polite">{toast}</div></Store.Provider>;
 }
 export function useStore(){const store=useContext(Store);if(!store)throw new Error('StoreProvider missing');return store;}
