@@ -119,6 +119,86 @@
 @media (prefers-reduced-motion: reduce){
   .card-sizes button[aria-pressed=true]{animation:none}
 }
+
+/* Modal/drawer entrance + exit: scale+fade for dialogs, slide-in for the cart drawer. */
+.modal{transition:transform 260ms var(--ease-out),opacity 260ms var(--ease-out)}
+.modal::backdrop{transition:opacity 260ms var(--ease-out)}
+.modal:not(.drawer){transform:scale(1);opacity:1}
+.modal.drawer{transform:translateX(0);opacity:1}
+.modal.closing:not(.drawer){transform:scale(.96);opacity:0}
+.modal.closing.drawer{transform:translateX(28px);opacity:0}
+.modal.closing::backdrop{opacity:0}
+@starting-style{
+  .modal[open]:not(.drawer){transform:scale(.96);opacity:0}
+  .modal[open].drawer{transform:translateX(28px);opacity:0}
+  .modal[open]::backdrop{opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .modal,.modal::backdrop{transition:opacity 180ms ease}
+}
+
+/* FAQ accordion: a plain button/div accordion (native <details> wouldn't shrink back below its
+   content height once opened) with a JS-measured height transition — see FaqItem in Pages.tsx. */
+.faq-section .faq-item{border-bottom:1px solid var(--line)}
+.faq-section .faq-trigger{display:flex;align-items:center;justify-content:space-between;gap:25px;width:100%;min-height:70px;padding-block:18px;font-size:14px;text-align:left}
+.faq-section .faq-trigger svg{transition:transform 200ms var(--ease-out);flex-shrink:0}
+.faq-section .faq-item.open .faq-trigger svg{transform:rotate(180deg)}
+.faq-section .faq-panel{font-size:14px;color:var(--muted);line-height:1.7;overflow:hidden;margin-bottom:0;transition:height 280ms var(--ease-in-out),margin-bottom 280ms var(--ease-in-out)}
+.faq-section .faq-item.open .faq-panel{margin-bottom:24px}
+@media (prefers-reduced-motion: reduce){.faq-section .faq-panel{transition:none}}
+@media(max-width:650px){.faq-section .faq-trigger{font-size:13px;min-height:60px}}
+
+/* Homepage category tabs: one shared indicator that slides instead of popping per-button. */
+.ed-category-tabs{position:relative}
+.ed-category-tabs .tab-indicator{position:absolute;height:2px;background:#2aa697;bottom:-14px;left:0;transition:transform 240ms var(--ease-in-out),width 240ms var(--ease-in-out)}
+@media(max-width:900px){.ed-category-tabs .tab-indicator{bottom:-1px}}
+@media (prefers-reduced-motion: reduce){.ed-category-tabs .tab-indicator{transition:none}}
+
+/* Product grid: new cards entering (first load or after a filter change) animate in, staggered by index. */
+.product-grid>.product-card{animation:card-grid-enter 420ms var(--ease-out) both}
+@keyframes card-grid-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.product-grid>.product-card{animation:card-grid-fade 420ms ease both}}
+@keyframes card-grid-fade{from{opacity:0}to{opacity:1}}
+
+/* Low-stock urgency: a couple of gentle pulses on the status dot when "Only N left" first appears. */
+.stock-label.low i,.availability.low i{animation:low-stock-pulse 1300ms var(--ease-in-out) 2}
+@keyframes low-stock-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.5}}
+@media (prefers-reduced-motion: reduce){.stock-label.low i,.availability.low i{animation:none}}
+
+/* Documentation page: card-style rows with hover lift, and a framed hero image. */
+.documentation-art{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -28px rgba(18,53,48,.25)}
+.documentation-art img{border-radius:18px}
+.document-table{border-top:0;display:flex;flex-direction:column;gap:10px}
+.document-table>div{border:1px solid var(--line);border-radius:12px;padding-inline:18px;background:#fff;transition:border-color 200ms ease,transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out)}
+.document-table>div:hover{border-color:#cfe4de;transform:translateY(-2px);box-shadow:0 14px 28px -22px rgba(18,53,48,.22)}
+.doc-row-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#eef6f4;color:#1b6a5f;flex-shrink:0}
+
+/* Bundles: a premium dark panel for the collection intro, and the same hover lift as product cards. */
+.collection-intro{background:linear-gradient(135deg,#123530,#1a4941);color:#fff;border-radius:22px;padding:40px 44px}
+.collection-intro .eyebrow{color:#bfe3da}
+.collection-intro p{color:#d9ece8}
+.collection-intro .button{background:#fff;color:#123530;border-color:#fff}
+.collection-intro .button:hover:not(:disabled){background:#eafaf4}
+@media(max-width:650px){.collection-intro{padding:28px 24px;border-radius:18px}}
+.bundle-card{transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out),border-color 220ms ease}
+.bundle-card:hover{transform:translateY(-4px);box-shadow:0 20px 36px -22px rgba(18,53,48,.22)}
+
+/* Checkout: a real step indicator instead of a plain eyebrow line. */
+.checkout-steps{display:flex;align-items:center;list-style:none;margin:18px 0 28px;padding:0}
+.checkout-steps li{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.checkout-steps li:not(:last-child){flex:1}
+.checkout-steps li:not(:last-child):after{content:'';flex:1;height:1px;background:var(--line);margin-inline:14px;transition:background 260ms ease}
+.checkout-step-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:650;border:1px solid var(--line);color:var(--muted);flex-shrink:0;transition:background 220ms ease,border-color 220ms ease,color 220ms ease,transform 220ms var(--ease-out)}
+.checkout-steps li.active .checkout-step-dot{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.08)}
+.checkout-steps li.done .checkout-step-dot{background:#eafaf4;border-color:#9fd9cb;color:#1b6a5f}
+.checkout-steps li.active .checkout-step-label,.checkout-steps li.done .checkout-step-label{color:var(--ink);font-weight:600}
+.checkout-steps li.done:not(:last-child):after{background:#9fd9cb}
+.confirmation .checkout-steps{max-width:360px;margin:18px auto}
+@media(max-width:650px){.checkout-steps{gap:0}.checkout-step-label{display:none}.checkout-steps li:not(:last-child):after{margin-inline:8px}}
+
+/* Empty states: a bit more presence than a plain dashed box. */
+.empty{border-style:solid;background:linear-gradient(180deg,#fcfbf8,#f7f4ee);box-shadow:inset 0 0 0 1px #f0e9d9}
+.empty>svg{background:#eafaf4;border-radius:50%;padding:14px;width:48px;height:48px;color:#1b6a5f}
 .add-cart{border-radius:999px}
 .volume-options button{border-radius:10px}
 .volume-options{border-radius:14px}

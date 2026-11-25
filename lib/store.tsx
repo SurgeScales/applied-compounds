@@ -27,7 +27,7 @@ export function StoreProvider({children}:{children:ReactNode}) {
   const order=(profile:Profile,address:Address)=>{
     const lines=normalizeCart(data.cart,data.stock);if(!lines.some(l=>!l.gift))return null;
     if(JSON.stringify(lines)!==JSON.stringify(data.cart)){patch({cart:lines});setToast('Availability changed. Please review your cart.');return null;}
-    const number='PG-'+Date.now().toString(36).toUpperCase();
+    const number='AC-'+Date.now().toString(36).toUpperCase();
     const totals=pricing(lines,data.coupon,undefined,data.protection);
     const result:Order={number,date:new Date().toISOString(),email:profile.email,total:totals.total,savings:totals.discount+totals.bac+totals.couponDiscount,shipping:totals.shipping,protection:totals.protection,address,lines:lines.map(l=>({...l,name:getProduct(l.id)!.name,price:l.gift?0:variantOf(l)!.price}))};
     setData(d=>{const stock={...d.stock};for(const l of lines)stock[stockKey(l.id,l.size)]=Math.max(0,stockOf(l.id,l.size,stock)-l.quantity);return {...d,orders:[result,...d.orders],cart:[],stock,coupon:'',protection:false,address};});setCartOpen(false);return number;

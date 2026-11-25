@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useLayoutEffect,useRef,useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Gift, Package, Search, ShieldCheck, UserRound } from 'lucide-react';
@@ -17,6 +17,12 @@ export function Home() {
   const [category, setCategory] = useState('Featured');
   const [query, setQuery] = useState('');
   const selection = category === 'Featured' ? featured : catalog.filter(p => p.category === category).slice(0, 4);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+  useLayoutEffect(() => {
+    const active = tabsRef.current?.querySelector('button[aria-pressed=true]') as HTMLElement | null;
+    if (active) setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
+  }, [category]);
 
   return <div className="editorial-home">
     <section className="container hero2">
@@ -41,12 +47,12 @@ export function Home() {
     <section className="container ed-shop" id="explore-materials">
       <div className="ed-section-heading"><div><p className="eyebrow">02 / THE MATERIAL INDEX</p><h2>Find your next material.</h2></div><p>{catalog.length} reference materials.<br/>Find the compound. Choose the size.</p></div>
       <div className="ed-shop-tools">
-        <div className="ed-category-tabs" role="group" aria-label="Explore material categories">{categories.map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}{category === c && <span aria-hidden="true"/>}</button>)}</div>
+        <div className="ed-category-tabs" ref={tabsRef} role="group" aria-label="Explore material categories">{categories.map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}<span className="tab-indicator" aria-hidden="true" style={{transform:`translateX(${indicator.left}px)`,width:indicator.width}}/></div>
         <form className="ed-finder" onSubmit={e => {e.preventDefault();router.push('/products?q=' + encodeURIComponent(query.trim()));}}>
           <Search size={18}/><label htmlFor="home-compound-search" className="sr-only">Find a compound</label><input id="home-compound-search" placeholder="Find a compound…" value={query} onChange={e => setQuery(e.target.value)}/><button aria-label="Search the material index"><ArrowRight size={19}/></button>
         </form>
       </div>
-      <div className={`product-grid ${category==='Featured'?'priority-products':''}`} aria-live="polite">{selection.map(p => <ProductCard product={p} key={p.id}/>)}</div>
+      <div className={`product-grid ${category==='Featured'?'priority-products':''}`} aria-live="polite">{selection.map((p,i) => <ProductCard product={p} key={p.id} style={{animationDelay:`${Math.min(i,8)*40}ms`}}/>)}</div>
       <div className="ed-shop-bottom"><span>Choose any size to see its price, including sold-out presentations.</span><Link href={category === 'Featured' ? '/products' : '/products?category=' + encodeURIComponent(category)} className="text-link">{category === 'Featured' ? 'View all materials' : 'View all ' + category.toLowerCase()}<ArrowRight size={18}/></Link></div>
     </section>
 
