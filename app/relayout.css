@@ -107,6 +107,18 @@
 @media (prefers-reduced-motion: reduce){
   .variant-grid button[aria-pressed=true]{animation:none}
 }
+
+/* Catalog card size pills: same idea, gentler — these sit in a grid people click through quickly. */
+.card-sizes button[aria-pressed=true]{animation:card-size-bounce 320ms var(--ease-out)}
+@keyframes card-size-bounce{
+  0%{transform:scale(1)}
+  35%{transform:scaleX(1.08) scaleY(.94)}
+  65%{transform:scaleX(.97) scaleY(1.02)}
+  100%{transform:scale(1)}
+}
+@media (prefers-reduced-motion: reduce){
+  .card-sizes button[aria-pressed=true]{animation:none}
+}
 .add-cart{border-radius:999px}
 .volume-options button{border-radius:10px}
 .volume-options{border-radius:14px}
