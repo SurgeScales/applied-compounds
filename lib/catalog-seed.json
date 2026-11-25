@@ -69,7 +69,7 @@
     "id": "pt-141-reference-material",
     "name": "PT-141",
     "category": "Single compounds",
-    "description": "PT-141 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Melanocortin skin and sexual research peptide.",
     "variants": [
       {
         "size": "5mg",
@@ -86,7 +86,7 @@
     "id": "ss-31-reference-material",
     "name": "SS-31",
     "category": "Single compounds",
-    "description": "SS-31 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Mitochondria stabilization research peptide.",
     "variants": [
       {
         "size": "10mg",
@@ -142,7 +142,7 @@
     "id": "bpc-157-analytical-reference-standard",
     "name": "BPC-157",
     "category": "Single compounds",
-    "description": "BPC-157 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Tissue repair and recovery research peptide.",
     "variants": [
       {
         "size": "5mg",
@@ -191,7 +191,7 @@
     "id": "ghk-cu-analytical-reference-standard",
     "name": "GHK-Cu",
     "category": "Single compounds",
-    "description": "GHK-Cu reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Copper peptide studied for skin, collagen, and tissue remodeling research.",
     "variants": [
       {
         "size": "50mg",
@@ -213,7 +213,7 @@
     "id": "thymosin-alpha-1-analytical-reference-standard",
     "name": "Thymosin Alpha-1",
     "category": "Single compounds",
-    "description": "Thymosin Alpha-1 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Immune support and immune modulation research peptide.",
     "variants": [
       {
         "size": "5mg",
@@ -235,7 +235,7 @@
     "id": "kpv-analytical-reference-standard",
     "name": "KPV",
     "category": "Single compounds",
-    "description": "KPV reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Tripeptide studied for inflammatory-pathway research.",
     "variants": [
       {
         "size": "10mg",
@@ -252,7 +252,7 @@
     "id": "igf-1-lr3-reference-material",
     "name": "IGF-1 LR3",
     "category": "Single compounds",
-    "description": "IGF-1 LR3 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Research peptide studied for growth signaling, muscle recovery, and tissue repair pathways.",
     "variants": [
       {
         "size": "1mg",
@@ -269,7 +269,7 @@
     "id": "tesamorelin-reference-material",
     "name": "Tesamorelin",
     "category": "Single compounds",
-    "description": "Tesamorelin reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Research peptide studied for growth hormone release, body composition, and visceral fat pathways.",
     "variants": [
       {
         "size": "5mg",
@@ -291,7 +291,7 @@
     "id": "cjc-1295-ipamorelin-blend-reference-material",
     "name": "CJC-1295 / Ipamorelin",
     "category": "Blends",
-    "description": "CJC-1295 / Ipamorelin reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Blended growth-hormone secretagogue research peptide combination.",
     "variants": [
       {
         "size": "10mg",
@@ -330,7 +330,7 @@
     "id": "semax-analytical-reference-standard",
     "name": "Semax",
     "category": "Single compounds",
-    "description": "Semax reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Nootropic research peptide studied for neurocognitive pathways and focus.",
     "variants": [
       {
         "size": "10mg",
@@ -347,7 +347,7 @@
     "id": "selank-analytical-reference-standard",
     "name": "Selank",
     "category": "Single compounds",
-    "description": "Selank reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Anxiolytic research peptide studied for stress-response and neurocognitive pathways.",
     "variants": [
       {
         "size": "5mg",
@@ -386,7 +386,7 @@
     "id": "epithalon-analytical-reference-standard",
     "name": "Epithalon",
     "category": "Single compounds",
-    "description": "Epithalon reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Anti-aging, anti-oxidants, and circadian rhythm support research peptide.",
     "variants": [
       {
         "size": "10mg",
@@ -437,7 +437,7 @@
     "id": "mots-c-analytical-reference-standard",
     "name": "MOTS-C",
     "category": "Single compounds",
-    "description": "MOTS-C reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Mitochondrial-derived peptide studied for longevity, metabolic, and performance optimization research.",
     "variants": [
       {
         "size": "10mg",
@@ -459,7 +459,7 @@
     "id": "nad-plus-reference-material",
     "name": "NAD+",
     "category": "Blends",
-    "description": "NAD+ reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Stabilized NAD+ research formulation.",
     "variants": [
       {
         "size": "500mg",
@@ -493,7 +493,7 @@
     "id": "5-amino-1mq-reference-material",
     "name": "5-Amino-1MQ",
     "category": "Single compounds",
-    "description": "5-Amino-1MQ reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "5-Amino-1MQ research compound.",
     "variants": [
       {
         "size": "50mg",
@@ -510,7 +510,7 @@
     "id": "bpc-157-tb-500-research-blend",
     "name": "BPC-157 / TB-500 Blend",
     "category": "Blends",
-    "description": "BPC-157 / TB-500 Blend reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Blended TB-500 / BPC-157 recovery and repair research peptide.",
     "variants": [
       {
         "size": "10mg",
