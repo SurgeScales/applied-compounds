@@ -1,0 +1,35 @@
+import seed from './catalog-seed.json';
+import published from '@/config/catalog-overrides.json';
+export type Variant = { size: string; price: number; stock: number };
+export type Product = { id: string; slug?:string; aliases?:string[]; name: string; category: string; description: string; variants: Variant[]; image: string; imageSize: string | null; eligible: boolean; code: string; addon?: boolean };
+export const products: Product[] = seed.map(p => ({...p, name: p.name === 'GIP-SM' ? 'Semaglutide' : p.name}));
+const ghk = products.find(p => p.id.startsWith('ghk-cu'))!;
+ghk.image = '/images/ghk-cu.webp'; ghk.imageSize = '50mg';
+if (!ghk.variants.some(v=>v.size === '50mg')) ghk.variants.unshift({size:'50mg',price:3999,stock:20});
+const mots = products.find(p=>p.id.startsWith('mots-c'))!;
+mots.image = '/images/mots-c.webp'; mots.imageSize = '10mg';
+const blend = products.find(p=>p.id === 'bpc-157-tb-500-research-blend')!;
+blend.name = 'BPC-157 + TB-500'; blend.image='/images/bpc-tb.webp'; blend.imageSize='5/5mg';
+if (!blend.variants.some(v=>v.size==='5/5mg')) blend.variants.unshift({size:'5/5mg',price:7499,stock:22});
+products.push({id:'tesamorelin-ipamorelin',name:'Tesamorelin + Ipamorelin',category:'Blends',description:'A combined reference preparation for qualified in-vitro laboratory research. Review the individual component amounts before selecting a presentation.',variants:[{size:'6/2mg',price:8999,stock:16},{size:'12/4mg',price:14999,stock:0}],image:'/images/tesa-ipa.webp',imageSize:'6/2mg',eligible:true,code:'PG-034'});
+products.push({id:'bac-water',name:'BAC Water',category:'Laboratory essentials',description:'Optional laboratory accessory. Follow the accompanying documentation for appropriate research handling.',variants:[{size:'10mL',price:1899,stock:50}],image:'/images/reference-vial.webp',imageSize:null,eligible:false,code:'PG-035',addon:true});
+for(const [id,image] of [['retatrutide-reference-material','pg-rt'],['tirzepatide-reference-material','pg-trz']]){const product=products.find(p=>p.id===id)!;product.image='/images/'+image+'.webp';product.imageSize='10mg';product.description='Reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.';}
+export const catalog = products.filter(p=>!p.addon);
+export const featuredIds = [ghk.id,'retatrutide-reference-material','tirzepatide-reference-material'];
+export const featured = featuredIds.map(id=>products.find(p=>p.id===id)!);
+export const featuredRank=(id:string)=>{const index=featuredIds.indexOf(id);return index<0?999:index;};
+export type ProductDetails={name:string;slug:string;aliases:string[]};
+export const publishedCatalog=published as {products:Record<string,ProductDetails>;prices:Record<string,number>};
+for(const p of products){const detail=publishedCatalog.products[p.id];p.slug=detail?.slug||p.id;p.aliases=detail?.aliases??[];if(detail?.name)p.name=detail.name;for(const v of p.variants){const price=publishedCatalog.prices[`${p.id}|${v.size}`];if(Number.isInteger(price)&&price>0)v.price=price;}}
+export const baseProductDetails:Record<string,ProductDetails>=Object.fromEntries(products.map(p=>[p.id,{name:p.name,slug:p.slug!,aliases:[...(p.aliases??[])]}]));
+export const getProduct = (id:string) => products.find(p=>p.id===id);
+export const findProductBySlug=(slug:string)=>products.find(p=>p.slug===slug||p.id===slug||p.aliases?.includes(slug));
+export const productPath=(p:Product)=>'/products/'+(p.slug||p.id);
+export const firstAvailable = (p:Product) => p.variants.find(v=>v.stock>0) ?? p.variants[0];
+export const formatMoney = (cents:number) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+export const bundles = [
+  {id:'reference-duo',name:'The reference duo',description:'GHK-Cu and BPC-157 + TB-500, together in one collection.',items:[{id:ghk.id,size:'50mg'},{id:blend.id,size:'5/5mg'}]},
+  {id:'discovery-set',name:'The discovery set',description:'MOTS-C and Tesamorelin + Ipamorelin, selected in one step.',items:[{id:mots.id,size:'10mg'},{id:'tesamorelin-ipamorelin',size:'6/2mg'}]},
+  {id:'laboratory-trio',name:'The laboratory trio',description:'Three reference materials for your collection.',items:[{id:ghk.id,size:'50mg'},{id:mots.id,size:'10mg'},{id:blend.id,size:'5/5mg'}]},
+];
+export const routes = [...new Set(['products','shop','bundles','documentation','research','about','contact','cart','checkout','order-confirmation','login','register','forgot-password','reset-password','verify-email','account','account/orders','account/addresses','account/certificates','account/settings','account/affiliate','affiliate-program','newsletter/unsubscribe','newsletter/resubscribe','legal/privacy','legal/terms','legal/returns','legal/shipping','legal/disclaimer','studio',...products.flatMap(p=>[p.id,p.slug!,...(p.aliases??[])].map(slug=>'products/'+slug)),...bundles.map(b=>'bundles/'+b.id)])];

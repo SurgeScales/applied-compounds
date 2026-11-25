@@ -1,0 +1,2 @@
+const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+export function buildBroadcastBodyHtml(body:string,promoCode?:string){return body.split(/\n\n+/).map(p=>'<p style="line-height:1.7;color:#1a4840">'+escape(p).replace(/\n/g,'<br/>')+'</p>').join('')+(promoCode?'<p style="padding:16px;background:#f8f6f1;border-radius:10px;color:#14483f;font-weight:700">'+escape(promoCode)+'</p>':'');}

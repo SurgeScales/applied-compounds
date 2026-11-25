@@ -1,0 +1,7 @@
+{
+  "products": {
+    "retatrutide-reference-material": {"name":"AC-RT","slug":"ac-rt","aliases":["retatrutide-reference-material","pg-rt"]},
+    "tirzepatide-reference-material": {"name":"AC-TRZ","slug":"ac-trz","aliases":["tirzepatide-reference-material","pg-trz"]}
+  },
+  "prices": {}
+}

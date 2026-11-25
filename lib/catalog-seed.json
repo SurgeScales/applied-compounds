@@ -1,0 +1,633 @@
+[
+  {
+    "id": "retatrutide-reference-material",
+    "name": "Retatrutide",
+    "category": "Single compounds",
+    "description": "Retatrutide reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 7299,
+        "stock": 18
+      },
+      {
+        "size": "20mg",
+        "price": 13999,
+        "stock": 22
+      },
+      {
+        "size": "30mg",
+        "price": 20699,
+        "stock": 0
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-001"
+  },
+  {
+    "id": "tirzepatide-reference-material",
+    "name": "Tirzepatide",
+    "category": "Single compounds",
+    "description": "Tirzepatide reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 5499,
+        "stock": 18
+      },
+      {
+        "size": "15mg",
+        "price": 7699,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-002"
+  },
+  {
+    "id": "semaglutide-reference-material",
+    "name": "GIP-SM",
+    "category": "Single compounds",
+    "description": "GIP-SM reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 5999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-003"
+  },
+  {
+    "id": "pt-141-reference-material",
+    "name": "PT-141",
+    "category": "Single compounds",
+    "description": "PT-141 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 3999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-004"
+  },
+  {
+    "id": "ss-31-reference-material",
+    "name": "SS-31",
+    "category": "Single compounds",
+    "description": "SS-31 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 5499,
+        "stock": 0
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-005"
+  },
+  {
+    "id": "cjc-1295-dac-reference-material",
+    "name": "CJC-1295 + DAC",
+    "category": "Blends",
+    "description": "CJC-1295 + DAC reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 7499,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-006"
+  },
+  {
+    "id": "cagrilintide-analytical-reference-standard",
+    "name": "Cagrilintide",
+    "category": "Single compounds",
+    "description": "Cagrilintide reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 4699,
+        "stock": 18
+      },
+      {
+        "size": "10mg",
+        "price": 7699,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-007"
+  },
+  {
+    "id": "bpc-157-analytical-reference-standard",
+    "name": "BPC-157",
+    "category": "Single compounds",
+    "description": "BPC-157 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 3999,
+        "stock": 18
+      },
+      {
+        "size": "10mg",
+        "price": 4699,
+        "stock": 22
+      },
+      {
+        "size": "20mg",
+        "price": 8999,
+        "stock": 26
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-008"
+  },
+  {
+    "id": "tb-500-reference-material",
+    "name": "TB-500",
+    "category": "Single compounds",
+    "description": "TB-500 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 3999,
+        "stock": 18
+      },
+      {
+        "size": "10mg",
+        "price": 5699,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-009"
+  },
+  {
+    "id": "ghk-cu-analytical-reference-standard",
+    "name": "GHK-Cu",
+    "category": "Single compounds",
+    "description": "GHK-Cu reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "50mg",
+        "price": 3999,
+        "stock": 18
+      },
+      {
+        "size": "100mg",
+        "price": 6699,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-010"
+  },
+  {
+    "id": "thymosin-alpha-1-analytical-reference-standard",
+    "name": "Thymosin Alpha-1",
+    "category": "Single compounds",
+    "description": "Thymosin Alpha-1 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 5199,
+        "stock": 0
+      },
+      {
+        "size": "10mg",
+        "price": 9699,
+        "stock": 0
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-011"
+  },
+  {
+    "id": "kpv-analytical-reference-standard",
+    "name": "KPV",
+    "category": "Single compounds",
+    "description": "KPV reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 4999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-012"
+  },
+  {
+    "id": "igf-1-lr3-reference-material",
+    "name": "IGF-1 LR3",
+    "category": "Single compounds",
+    "description": "IGF-1 LR3 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "1mg",
+        "price": 7699,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-013"
+  },
+  {
+    "id": "tesamorelin-reference-material",
+    "name": "Tesamorelin",
+    "category": "Single compounds",
+    "description": "Tesamorelin reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 3999,
+        "stock": 18
+      },
+      {
+        "size": "10mg",
+        "price": 7999,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-014"
+  },
+  {
+    "id": "cjc-1295-ipamorelin-blend-reference-material",
+    "name": "CJC-1295 / Ipamorelin",
+    "category": "Blends",
+    "description": "CJC-1295 / Ipamorelin reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 6999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-015"
+  },
+  {
+    "id": "ipamorelin-analytical-reference-standard",
+    "name": "Ipamorelin",
+    "category": "Single compounds",
+    "description": "Ipamorelin reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 3699,
+        "stock": 18
+      },
+      {
+        "size": "10mg",
+        "price": 6199,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-016"
+  },
+  {
+    "id": "semax-analytical-reference-standard",
+    "name": "Semax",
+    "category": "Single compounds",
+    "description": "Semax reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 3999,
+        "stock": 0
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-017"
+  },
+  {
+    "id": "selank-analytical-reference-standard",
+    "name": "Selank",
+    "category": "Single compounds",
+    "description": "Selank reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "5mg",
+        "price": 3299,
+        "stock": 18
+      },
+      {
+        "size": "10mg",
+        "price": 4199,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-018"
+  },
+  {
+    "id": "semax-selank-blend-reference-material",
+    "name": "Semax / Selank Solution",
+    "category": "Blends",
+    "description": "Semax / Selank Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 14499,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": false,
+    "code": "AC-019"
+  },
+  {
+    "id": "epithalon-analytical-reference-standard",
+    "name": "Epithalon",
+    "category": "Single compounds",
+    "description": "Epithalon reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 3999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-020"
+  },
+  {
+    "id": "melanotan-ii-analytical-reference-standard",
+    "name": "Melanotan II",
+    "category": "Single compounds",
+    "description": "Melanotan II reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 3999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-021"
+  },
+  {
+    "id": "melanotan-i-afamelanotide-analytical-reference-standard",
+    "name": "Melanotan I",
+    "category": "Single compounds",
+    "description": "Melanotan I reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 3999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-022"
+  },
+  {
+    "id": "mots-c-analytical-reference-standard",
+    "name": "MOTS-C",
+    "category": "Single compounds",
+    "description": "MOTS-C reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 4699,
+        "stock": 0
+      },
+      {
+        "size": "40mg",
+        "price": 14199,
+        "stock": 0
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-023"
+  },
+  {
+    "id": "nad-plus-reference-material",
+    "name": "NAD+",
+    "category": "Blends",
+    "description": "NAD+ reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "500mg",
+        "price": 7699,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-024"
+  },
+  {
+    "id": "glutathione-gsh-analytical-reference-standard",
+    "name": "Glutathione GSH",
+    "category": "Single compounds",
+    "description": "Glutathione GSH reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "1500mg",
+        "price": 7299,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-025"
+  },
+  {
+    "id": "5-amino-1mq-reference-material",
+    "name": "5-Amino-1MQ",
+    "category": "Single compounds",
+    "description": "5-Amino-1MQ reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "50mg",
+        "price": 5699,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-026"
+  },
+  {
+    "id": "bpc-157-tb-500-research-blend",
+    "name": "BPC-157 / TB-500 Blend",
+    "category": "Blends",
+    "description": "BPC-157 / TB-500 Blend reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg",
+        "price": 11699,
+        "stock": 18
+      },
+      {
+        "size": "20mg",
+        "price": 21699,
+        "stock": 22
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-027"
+  },
+  {
+    "id": "bpc-157-tb-500-kpv-research-blend",
+    "name": "BPC-157 / TB-500 / KPV / GHK-Cu",
+    "category": "Blends",
+    "description": "BPC-157 / TB-500 / KPV / GHK-Cu reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "80mg",
+        "price": 13699,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-028"
+  },
+  {
+    "id": "bpc-157-ghk-cu-tb-500-research-blend",
+    "name": "BPC-157 / GHK-Cu / TB-500",
+    "category": "Blends",
+    "description": "BPC-157 / GHK-Cu / TB-500 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "70mg",
+        "price": 12199,
+        "stock": 0
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": true,
+    "code": "AC-029"
+  },
+  {
+    "id": "adamax-research-material",
+    "name": "ADAMAX Solution",
+    "category": "Solutions",
+    "description": "ADAMAX Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg 7.5mL",
+        "price": 11999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": false,
+    "code": "AC-030"
+  },
+  {
+    "id": "pt-141-solution-reference-material",
+    "name": "PT-141 Solution",
+    "category": "Solutions",
+    "description": "PT-141 Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg 7.5mL",
+        "price": 8999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": false,
+    "code": "AC-031"
+  },
+  {
+    "id": "semax-solution-reference-material",
+    "name": "Semax Solution",
+    "category": "Solutions",
+    "description": "Semax Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg 7.5mL",
+        "price": 8999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": false,
+    "code": "AC-032"
+  },
+  {
+    "id": "selank-solution-reference-material",
+    "name": "Selank Solution",
+    "category": "Solutions",
+    "description": "Selank Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "variants": [
+      {
+        "size": "10mg 7.5mL",
+        "price": 8999,
+        "stock": 18
+      }
+    ],
+    "image": "/images/reference-vial.webp",
+    "imageSize": null,
+    "eligible": false,
+    "code": "AC-033"
+  }
+]

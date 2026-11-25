@@ -1,0 +1,1 @@
+export type PaymentGatewayHealthResult={config:{configured:boolean;missing:string[];apiHost:string|null;siteUrl:string;callbackUrl:string};connection:{ok:boolean;merchant?:{business_name?:string;id?:string;status?:string};checks:{id:string;status:string;message:string}[]}|null;embeddedEndpoint:{ok:boolean;status:number;note:string}|null;error?:string};
