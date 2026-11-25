@@ -12,6 +12,13 @@ import { Reveal } from './Reveal';
 
 const categories = ['Featured', 'Single compounds', 'Blends', 'Solutions'];
 
+function SectionBreak() {
+  return <Reveal className="section-break"><div className="section-break-inner">
+    <svg className="section-break-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/></svg>
+    <span className="section-break-mark"><Mark/></span>
+  </div></Reveal>;
+}
+
 export function Home() {
   const router = useRouter();
   const [category, setCategory] = useState('Featured');
@@ -56,6 +63,8 @@ export function Home() {
       <div className="ed-shop-bottom"><span>Choose any size to see its price, including sold-out presentations.</span><Link href={category === 'Featured' ? '/products' : '/products?category=' + encodeURIComponent(category)} className="text-link">{category === 'Featured' ? 'View all materials' : 'View all ' + category.toLowerCase()}<ArrowRight size={18}/></Link></div>
     </section>
 
+    <SectionBreak/>
+
     <Reveal><div className="container bento">
       <div className="bento-tile bento-doc">
         <figure className="bento-doc-image"><img src="/images/editorial-documentation.webp" width="1200" height="896" loading="lazy" alt="Applied Compounds GHK-Cu vial alongside a paper notebook and navy document folio"/><figcaption>THE DETAILS MATTER / APPLIED COMPOUNDS</figcaption></figure>
@@ -92,6 +101,8 @@ export function Home() {
         <Link href="/contact" className="text-link">We're here to help <ArrowUpRight size={17}/></Link>
       </div>
     </div></Reveal>
+
+    <SectionBreak/>
 
     <Reveal><section className="container ed-collections"><BundleGrid limit={2}/></section></Reveal>
     <Reveal><FAQ/></Reveal>

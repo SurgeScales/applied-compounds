@@ -16,7 +16,7 @@ export function Modal({title,children,onClose,wide=false,drawer=false}:{title:st
     const finish=()=>{if(finished)return;finished=true;el.close();onClose();};
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
     el.addEventListener('transitionend',finish,{once:true});
-    setTimeout(finish,320);
+    setTimeout(finish,460);
   }
   return <dialog ref={ref} aria-labelledby={id} className={`modal ${wide?'wide':''} ${drawer?'drawer':''} ${closing?'closing':''}`} onCancel={e=>{e.preventDefault();requestClose();}} onClick={e=>{if(e.target===ref.current)requestClose();}}><div className="modal-shell"><div className="modal-head"><h2 id={id}>{title}</h2><button className="icon-button" aria-label={`Close ${title}`} onClick={requestClose}><X size={21}/></button></div>{children}</div></dialog>;
 }
