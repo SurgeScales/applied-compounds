@@ -73,7 +73,7 @@ export function Home() {
         <p className="eyebrow">04 / CONSIDERED TOGETHER</p>
         <h2>Build a collection <em>around your work.</em></h2>
         <p>Explore ready-made selections of individually supplied reference materials. Review each compound, size, and price before adding the set.</p>
-        <figure><img src="/images/editorial-packaging.webp" width="1200" height="896" loading="lazy" alt="Applied Compounds presentation box with a navy insert and reference material vials"/><figcaption>APPLIED COMPOUNDS PACKAGING CONCEPT · MATERIALS SOLD AS LISTED</figcaption></figure>
+        <figure><img src="/images/editorial-packaging.webp" width="1200" height="896" loading="lazy" alt="Applied Compounds presentation box with a navy insert and reference material vials"/><figcaption>APPLIED COMPOUNDS COLLECTIONS · MATERIALS SOLD AS LISTED</figcaption></figure>
         <ButtonLink href="/bundles" secondary>Explore the collections</ButtonLink>
       </div>
 

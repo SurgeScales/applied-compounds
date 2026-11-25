@@ -19,7 +19,7 @@ export function ProductQuickView({ product: p, onClose }: { product: Product; on
   const total = Math.round(v.price * qty * (1 - percent / 100));
   return <Modal title={p.name} onClose={onClose}>
     <div className="modal-body">
-      <img src={p.image} alt={p.imageSize ? `${p.name} ${p.imageSize} packaging concept` : 'Representative Applied Compounds reference material packaging'} width="900" height="900" style={{ width: '100%', borderRadius: 12, marginBottom: 16 }} />
+      <img src={p.image} alt={p.imageSize ? `${p.name} ${p.imageSize} reference vial` : `${p.name} reference vial`} width="900" height="900" style={{ width: '100%', borderRadius: 12, marginBottom: 16 }} />
       <p className="eyebrow">{p.category} / REFERENCE MATERIAL</p>
       <p>{p.description}</p>
       <p className="muted" style={{ fontSize: 11, marginTop: 8 }}>Preview only. This material's own page goes live after "Export catalog changes" and a rebuild — add it to your cart here in the meantime.</p>
