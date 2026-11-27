@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { applyDemoSettings,couponPercent } from './demo-settings';
+import { applyDemoSettings,couponPercent,AFFILIATE_COMMISSION_RATE } from './demo-settings';
 import type { CoaSummary } from './coa-types';
 import { brand } from '@/config/brand';
 import { getProduct } from './catalog';
@@ -9,7 +9,9 @@ export type Profile = { name:string; email:string };
 export type Address = { name:string; line:string; city:string; region:string; zip:string; country:string };
 export type Order = { number:string; date:string; email:string; total:number; savings?:number; shipping?:number; protection?:number; lines:(Line & { name:string; price:number })[]; address:Address };
 export type Request = { id:string; kind:string; subject:string; email:string; date:string };
-type Data = { admin?:{productDetails?:Record<string,import('./catalog').ProductDetails>;prices?:Record<string,number>;promos?:{code:string;active:boolean;discountPercent:number;showInAnnouncementBar?:boolean}[];coas?:CoaSummary[]}; cart:Line[]; saved:string[]; user:Profile|null; address:Address|null; orders:Order[]; requests:Request[]; stock:StockOverrides; coupon:string; subscribed:boolean; affiliate:boolean; protection:boolean };
+export type AdminPromo = { id?:string; code:string; active:boolean; discountPercent:number; showInAnnouncementBar?:boolean; redemptionCount?:number; label?:string; createdAt?:string };
+export type AffiliateOrder = { id:string; orderId:string; affiliateId:string; commissionAmountCents:number; status:string; createdAt:string };
+type Data = { admin?:{productDetails?:Record<string,import('./catalog').ProductDetails>;prices?:Record<string,number>;promos?:AdminPromo[];coas?:CoaSummary[];affiliates?:Record<string,any>[];affiliateOrders?:AffiliateOrder[]}; cart:Line[]; saved:string[]; user:Profile|null; address:Address|null; orders:Order[]; requests:Request[]; stock:StockOverrides; coupon:string; subscribed:boolean; affiliate:boolean; protection:boolean };
 const empty:Data={cart:[],saved:[],user:null,address:null,orders:[],requests:[],stock:{},coupon:'',subscribed:false,affiliate:false,protection:false};
 type Context = { data:Data; ready:boolean; storageWarning:boolean; cartOpen:boolean; setCartOpen:(v:boolean)=>void; toast:string; notify:(s:string)=>void; patch:(d:Partial<Data>)=>void; add:(lines:Line[],open?:boolean)=>void; quantity:(line:Line,qty:number)=>void; toggleSaved:(id:string)=>void; setStock:(id:string,size:string,stock:number)=>void; order:(profile:Profile,address:Address)=>string|null; request:(kind:string,subject:string,email:string)=>void; reset:()=>void };
 const Store=createContext<Context|null>(null);
@@ -30,7 +32,19 @@ export function StoreProvider({children}:{children:ReactNode}) {
     const number='AC-'+Date.now().toString(36).toUpperCase();
     const totals=pricing(lines,data.coupon,undefined,data.protection);
     const result:Order={number,date:new Date().toISOString(),email:profile.email,total:totals.total,savings:totals.discount+totals.bac+totals.couponDiscount,shipping:totals.shipping,protection:totals.protection,address,lines:lines.map(l=>({...l,name:getProduct(l.id)!.name,price:l.gift?0:variantOf(l)!.price}))};
-    setData(d=>{const stock={...d.stock};for(const l of lines)stock[stockKey(l.id,l.size)]=Math.max(0,stockOf(l.id,l.size,stock)-l.quantity);return {...d,orders:[result,...d.orders],cart:[],stock,coupon:'',protection:false,address};});setCartOpen(false);return number;
+    setData(d=>{
+      const stock={...d.stock};for(const l of lines)stock[stockKey(l.id,l.size)]=Math.max(0,stockOf(l.id,l.size,stock)-l.quantity);
+      let admin=d.admin;
+      const promo=d.coupon?admin?.promos?.find(p=>p.code===d.coupon):undefined;
+      if(admin&&promo){
+        const affiliate=admin.affiliates?.find(a=>a.id===promo.id);
+        admin={...admin,
+          promos:admin.promos!.map(p=>p===promo?{...p,redemptionCount:(p.redemptionCount??0)+1}:p),
+          affiliateOrders:affiliate?[...(admin.affiliateOrders??[]),{id:crypto.randomUUID(),orderId:number,affiliateId:affiliate.id,commissionAmountCents:Math.round(totals.merchandise*AFFILIATE_COMMISSION_RATE),status:'pending',createdAt:new Date().toISOString()}]:admin.affiliateOrders,
+        };
+      }
+      return {...d,admin,orders:[result,...d.orders],cart:[],stock,coupon:'',protection:false,address};
+    });setCartOpen(false);return number;
   };
   const request=(kind:string,subject:string,email:string)=>setData(d=>({...d,requests:[{id:crypto.randomUUID(),kind,subject,email,date:new Date().toISOString()},...d.requests]}));
   return <Store.Provider value={{data,ready,storageWarning,cartOpen,setCartOpen,toast,notify:setToast,patch,add,quantity,toggleSaved,setStock,order,request,reset:()=>{applyDemoSettings({});setData(empty);setToast('Local demo data cleared.');}}}>{children}<div className="toast" data-visible={toast ? '' : undefined} role="status" aria-live="polite">{toast}</div></Store.Provider>;

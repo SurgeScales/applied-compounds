@@ -224,6 +224,21 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
    const downloadUrl=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Unable to read PDF.'));reader.readAsDataURL(pdf);});
    const current=read(),coa={id:uid(),productSlug:value('productSlug'),productName:value('productName'),lotNumber:value('lotNumber'),coaNumber:value('coaNumber'),purity:value('purity'),analysisDate:value('analysisDate'),lab:value('lab'),isCurrent:true,downloadUrl,createdAt:now()};current.admin.coas=current.admin.coas.map((c:Row)=>c.productSlug===coa.productSlug?{...c,isCurrent:false}:c);current.admin.coas.unshift(coa);commit(current);return response({coa});
   }
+  if(route==='affiliate-me'){
+   if(method!=='GET')fail('Method not allowed.');
+   const email=String(url.searchParams.get('email')||'').toLowerCase().trim();
+   const mine=email?affiliates(data).find((p:Row)=>String(p.userEmail||'').toLowerCase()===email):undefined;
+   if(!mine)return response({affiliate:null});
+   const promo=a.promos.find((p:Row)=>p.id===mine.id);
+   const orders=a.affiliateOrders.filter((o:Row)=>o.affiliateId===mine.id).sort((x:Row,y:Row)=>String(y.createdAt).localeCompare(String(x.createdAt)));
+   return response({affiliate:{
+    displayName:mine.displayName,status:mine.status,couponCode:mine.couponCode,createdAt:mine.createdAt,approvedAt:mine.approvedAt,
+    totalOrders:mine.totalOrders,totalClicks:mine.totalClicks,redemptionCount:promo?.redemptionCount??0,
+    totalCommissionEarnedCents:mine.totalCommissionEarnedCents,totalCommissionPaidCents:mine.totalCommissionPaidCents,
+    pendingCommissionCents:mine.pendingCommissionCents,availableCents:mine.availableCents,payoutPendingCents:mine.payoutPendingCents,
+    rejectionReason:mine.status==='rejected'?mine.rejectionReason:undefined,
+   },orders:orders.map((o:Row)=>({id:o.id,orderId:o.orderId,commissionAmountCents:o.commissionAmountCents,status:o.status,createdAt:o.createdAt}))});
+  }
   if(route==='affiliates'){
    const all=affiliates(data);
    if(method==='GET')return response({affiliates:all.filter((p:Row)=>!url.searchParams.get('status')||p.status===url.searchParams.get('status')),recentOrders:a.affiliateOrders,recentPayouts:a.payouts});

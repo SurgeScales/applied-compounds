@@ -32,22 +32,26 @@ export function Home() {
   }, [category]);
 
   return <div className="editorial-home">
-    <section className="container hero2">
+    <section className="hero2">
       <div className="hero2-card">
-        <img src="/images/priority-collection.webp" srcSet="/images/priority-collection-small.webp 800w, /images/priority-collection.webp 1600w" sizes="(max-width: 900px) 100vw, 1400px" width="1600" height="1600" alt="GHK-Cu, AC-RT and AC-TRZ Applied Compounds Reference Materials with cobalt caps and matte white packaging" fetchPriority="high"/>
+        <img src="/images/priority-collection.webp" srcSet="/images/priority-collection-small.webp 800w, /images/priority-collection.webp 1600w" sizes="100vw" width="1600" height="1600" alt="GHK-Cu, AC-RT and AC-TRZ Applied Compounds Reference Materials with cobalt caps and matte white packaging" fetchPriority="high"/>
         <div className="hero2-copy">
           <p className="eyebrow"><span className="ed-index">01 /</span> THE APPLIED COMPOUNDS RESEARCH COLLECTION</p>
           <h1>Built for<br/><em>research.</em></h1>
-          <p className="ed-lead">Peptides and reference materials for in-vitro laboratory use. Explore the compound, choose your presentation, and find the details that matter.</p>
-          <div className="hero2-actions"><ButtonLink href="/products">Shop research materials</ButtonLink><Link href="/documentation" className="text-link">Find a COA <ArrowUpRight size={17}/></Link></div>
+          <div className="hero2-sub">
+            <p className="ed-lead">Peptides and reference materials for in-vitro laboratory use. Explore the compound, choose your presentation, and find the details that matter.</p>
+            <div className="hero2-actions"><ButtonLink href="/products">Shop research materials</ButtonLink><Link href="/documentation" className="text-link">Find a COA <ArrowUpRight size={17}/></Link></div>
+          </div>
           <p className="hero2-note">FOR IN-VITRO LABORATORY RESEARCH ONLY</p>
         </div>
         <div className="hero2-caption"><span>APPLIED COMPOUNDS / MATERIAL STUDY 001</span><Link href="/bundles">Explore the collection <ArrowUpRight size={16}/></Link></div>
       </div>
-      <div className="hero2-benefits">
-        <Link href="/legal/shipping"><Package size={22}/><span><strong>Shipping, on us.</strong><small>On $150+ in materials</small></span><ArrowUpRight size={17}/></Link>
-        <Link href="#research-rewards"><Gift size={22}/><span><strong>A little more discovery.</strong><small>Complimentary vials from $200</small></span><ArrowUpRight size={17}/></Link>
-        <Link href="/products"><span className="ed-percent">%</span><span><strong>More vials. Better value.</strong><small>2 vials: 4% off · 3+ vials: 6% off</small></span><ArrowUpRight size={17}/></Link>
+      <div className="container">
+        <div className="hero2-benefits">
+          <Link href="/legal/shipping"><Package size={22}/><span><strong>Shipping, on us.</strong><small>On $150+ in materials</small></span><ArrowUpRight size={17}/></Link>
+          <Link href="#research-rewards"><Gift size={22}/><span><strong>A little more discovery.</strong><small>Complimentary vials from $200</small></span><ArrowUpRight size={17}/></Link>
+          <Link href="/products"><span className="ed-percent">%</span><span><strong>More vials. Better value.</strong><small>2 vials: 4% off · 3+ vials: 6% off</small></span><ArrowUpRight size={17}/></Link>
+        </div>
       </div>
     </section>
 

@@ -2,29 +2,29 @@
    and a single bento mosaic (replacing three stacked alternating editorial sections). Same
    copy, links, images and components throughout — only the composition changes. */
 
-.hero2{padding-block:28px 0}
-.hero2-card{position:relative;border-radius:28px;overflow:hidden;min-height:600px;background:#123530;isolation:isolate}
-.hero2-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;animation:edHeroFade 600ms var(--ease-out) both,edHeroZoom 9s var(--ease-out) both}
-.hero2-card:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,42,38,.94) 0%,rgba(14,42,38,.82) 36%,rgba(14,42,38,.28) 60%,transparent 78%);z-index:1}
-.hero2-copy{position:relative;z-index:2;max-width:470px;padding:54px 30px 54px 50px;color:#fff}
+.hero2{padding-block:0 0}
+.hero2-card{position:relative;overflow:hidden;min-height:92vh;max-height:980px;background:#123530;isolation:isolate;display:flex;align-items:flex-end}
+.hero2-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;animation:edHeroFade 600ms var(--ease-out) both,edHeroZoom 9s var(--ease-out) both}
+.hero2-card:after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,22,19,.9) 0%,rgba(8,22,19,.72) 32%,rgba(8,22,19,.28) 56%,rgba(8,22,19,.06) 72%,transparent 85%),linear-gradient(180deg,transparent 0%,transparent 45%,rgba(7,20,17,.5) 80%,rgba(7,20,17,.86) 100%);z-index:1}
+.hero2-copy{position:relative;z-index:2;width:100%;max-width:1180px;padding:0 64px 86px;color:#fff}
 .hero2-copy>*{animation:edHeroUp 650ms var(--ease-out) both}
 .hero2-copy>*:nth-child(2){animation-delay:60ms}
 .hero2-copy>*:nth-child(3){animation-delay:120ms}
 .hero2-copy>*:nth-child(4){animation-delay:180ms}
-.hero2-copy>*:nth-child(5){animation-delay:220ms}
-.hero2-copy .eyebrow{color:#bfe3da}
+.hero2-copy .eyebrow{color:#bfe3da;display:inline-flex}
 .hero2-copy .eyebrow .ed-index{color:#8fcabd!important}
-.hero2-copy h1{font-size:clamp(40px,4.6vw,62px);line-height:1.03;letter-spacing:-.045em;font-weight:600;color:#fff;margin-top:18px}
-.hero2-copy h1 em{font-family:Manrope,Arial,sans-serif;font-style:normal;font-weight:700;color:#5fd9c2;font-size:1em}
-.hero2-copy .ed-lead{color:#d9ece8;max-width:380px;font-size:14px;line-height:1.85;margin-top:18px}
-.hero2-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:26px}
+.hero2-copy h1{font-size:clamp(64px,10vw,168px);line-height:.92;letter-spacing:-.045em;font-weight:700;color:#fff;margin-top:20px;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+.hero2-copy h1 em{font-family:Manrope,Arial,sans-serif;font-style:normal;font-weight:800;color:#5fd9c2;font-size:1em}
+.hero2-sub{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.22)}
+.hero2-copy .ed-lead{color:#d9ece8;max-width:380px;font-size:14px;line-height:1.85}
+.hero2-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;flex-shrink:0}
 .hero2-actions .text-link{color:#fff}
 .hero2-actions .button{background:#fff;color:#123530;border-color:#fff}
 .hero2-actions .button:hover{background:#eafaf4}
-.hero2-note{font-size:8px;letter-spacing:.11em;margin-top:25px;color:#a9d2c8}
-.hero2-caption{position:absolute;z-index:2;right:0;bottom:0;display:flex;align-items:center;gap:20px;background:rgba(9,28,25,.6);backdrop-filter:blur(6px);color:#eef3fa;padding:15px 24px;font-size:8px;letter-spacing:.12em;border-top-left-radius:16px}
+.hero2-note{font-size:8px;letter-spacing:.11em;margin-top:22px;color:#a9d2c8}
+.hero2-caption{position:absolute;z-index:2;right:0;top:0;display:flex;align-items:center;gap:20px;background:rgba(9,28,25,.55);backdrop-filter:blur(6px);color:#eef3fa;padding:15px 24px;font-size:8px;letter-spacing:.12em;border-bottom-left-radius:16px}
 .hero2-caption a{display:flex;align-items:center;gap:8px;color:#fff;font-size:11px}
-.hero2-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:20px}
+.hero2-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
 .hero2-benefits a{display:flex;align-items:center;gap:14px;padding:22px 26px;background:#fff;min-height:92px}
 .hero2-benefits a>svg:first-child{color:var(--blue);stroke-width:1.4;flex-shrink:0}
 .hero2-benefits a:nth-child(2)>svg:first-child{color:var(--copper)}
@@ -266,14 +266,16 @@
   .shop-sidebar-art{display:none}
 }
 @media(max-width:1150px){
-  .hero2-card{min-height:520px}
+  .hero2-card{min-height:620px}
+  .hero2-copy h1{font-size:clamp(48px,9vw,96px)}
   .bento-doc{grid-column:span 12}
   .bento-rewards{grid-column:span 12}
   .bento-collections{grid-column:span 6}
   .bento-service{grid-column:span 6}
 }
 @media(max-width:900px){
-  .hero2-copy{max-width:100%;padding:40px 24px}
+  .hero2-copy{max-width:100%;padding:0 24px 40px}
+  .hero2-sub{flex-direction:column;align-items:flex-start;padding-top:20px;margin-top:22px}
   .hero2-caption{position:static;border-radius:0;justify-content:space-between}
   .hero2-benefits{grid-template-columns:1fr}
   .bento{gap:16px;padding-block:48px}
@@ -283,7 +285,7 @@
   .bento-service{grid-column:span 12}
 }
 @media(max-width:650px){
-  .hero2-card{min-height:0;border-radius:20px}
-  .hero2-copy h1{font-size:34px}
+  .hero2-card{min-height:72vh}
+  .hero2-copy h1{font-size:44px}
   .bento-reward-levels{grid-template-columns:1fr 1fr;gap:14px}
 }
