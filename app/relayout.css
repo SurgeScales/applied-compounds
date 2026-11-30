@@ -5,7 +5,7 @@
 .hero2{padding-block:0 0}
 .hero2-card{position:relative;overflow:hidden;min-height:92vh;max-height:980px;background:#123530;isolation:isolate;display:flex;align-items:flex-end}
 .hero2-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;animation:edHeroFade 600ms var(--ease-out) both,edHeroZoom 9s var(--ease-out) both}
-.hero2-card:after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,22,19,.9) 0%,rgba(8,22,19,.72) 32%,rgba(8,22,19,.28) 56%,rgba(8,22,19,.06) 72%,transparent 85%),linear-gradient(180deg,transparent 0%,transparent 45%,rgba(7,20,17,.5) 80%,rgba(7,20,17,.86) 100%);z-index:1}
+.hero2-card:after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,22,19,.92) 0%,rgba(8,22,19,.8) 38%,rgba(8,22,19,.4) 58%,rgba(8,22,19,.1) 74%,transparent 86%),linear-gradient(180deg,transparent 0%,transparent 45%,rgba(7,20,17,.5) 80%,rgba(7,20,17,.86) 100%);z-index:1}
 .hero2-copy{position:relative;z-index:2;width:100%;max-width:1180px;padding:0 64px 86px;color:#fff}
 .hero2-copy>*{animation:edHeroUp 650ms var(--ease-out) both}
 .hero2-copy>*:nth-child(2){animation-delay:60ms}
