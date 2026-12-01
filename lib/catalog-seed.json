@@ -595,7 +595,7 @@
     "id": "adamax-research-material",
     "name": "ADAMAX Solution",
     "category": "Solutions",
-    "description": "Metabolic-research peptide blend studied for fat-metabolism and body-composition pathways, supplied pre-dissolved.",
+    "description": "Metabolic-research peptide blend studied for fat-metabolism and body-composition pathways.",
     "variants": [
       {
         "size": "10mg 7.5mL",
@@ -613,7 +613,7 @@
     "id": "pt-141-solution-reference-material",
     "name": "PT-141 Solution",
     "category": "Solutions",
-    "description": "Melanocortin skin and sexual-response research peptide, supplied pre-dissolved.",
+    "description": "Melanocortin skin and sexual-response research peptide.",
     "variants": [
       {
         "size": "10mg 7.5mL",
@@ -631,7 +631,7 @@
     "id": "semax-solution-reference-material",
     "name": "Semax Solution",
     "category": "Solutions",
-    "description": "Nootropic research peptide studied for neurocognitive pathways and focus, supplied pre-dissolved.",
+    "description": "Nootropic research peptide studied for neurocognitive pathways and focus.",
     "variants": [
       {
         "size": "10mg 7.5mL",
@@ -649,7 +649,7 @@
     "id": "selank-solution-reference-material",
     "name": "Selank Solution",
     "category": "Solutions",
-    "description": "Anxiolytic research peptide studied for stress-response and neurocognitive pathways, supplied pre-dissolved.",
+    "description": "Anxiolytic research peptide studied for stress-response and neurocognitive pathways.",
     "variants": [
       {
         "size": "10mg 7.5mL",
