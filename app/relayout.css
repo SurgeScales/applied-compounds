@@ -284,7 +284,20 @@
   .bento-collections{grid-column:span 12}
   .bento-service{grid-column:span 12}
 }
+.product-facts{background:var(--light);border:1px solid var(--line);border-radius:var(--radius);padding:4px 32px 36px}
+.facts-eyebrow{padding-top:26px;margin-bottom:0}
+.tabs{border-bottom:0;padding-block:16px 0;flex-wrap:wrap;gap:8px}
+.tabs button{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:13px 20px;border-radius:999px;border:1px solid transparent;background:#fff;font-size:14px;font-weight:600;color:var(--ink)}
+.tabs button svg{color:var(--blue)}
+.tabs button:hover{border-color:#cfe6e1}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button[aria-pressed=true] svg{color:#fff}
+.tabs button[aria-pressed=true]:after{display:none}
+.fact-content{border-top:1px solid var(--line);padding-block:28px 4px}
 @media(max-width:650px){
+  .product-facts{padding:2px 18px 28px}
+  .tabs{gap:7px}
+  .tabs button{padding:11px 15px;font-size:12px;min-height:44px}
   .hero2-card{min-height:72vh}
   .hero2-copy h1{font-size:44px}
   .bento-reward-levels{grid-template-columns:1fr 1fr;gap:14px}

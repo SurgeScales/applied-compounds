@@ -7,17 +7,17 @@
     "variants": [
       {
         "size": "10mg",
-        "price": 7299,
+        "price": 6999,
         "stock": 18
       },
       {
         "size": "20mg",
-        "price": 13999,
+        "price": 13499,
         "stock": 22
       },
       {
         "size": "30mg",
-        "price": 20699,
+        "price": 19999,
         "stock": 0
       }
     ],
@@ -34,12 +34,12 @@
     "variants": [
       {
         "size": "10mg",
-        "price": 5499,
+        "price": 4999,
         "stock": 18
       },
       {
         "size": "15mg",
-        "price": 7699,
+        "price": 5999,
         "stock": 22
       }
     ],
@@ -52,7 +52,7 @@
     "id": "semaglutide-reference-material",
     "name": "GIP-SM",
     "category": "Single compounds",
-    "description": "GIP-SM reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "GLP-1 receptor agonist studied for appetite-regulation and metabolic research.",
     "variants": [
       {
         "size": "10mg",
@@ -73,7 +73,7 @@
     "variants": [
       {
         "size": "5mg",
-        "price": 3999,
+        "price": 4499,
         "stock": 18
       }
     ],
@@ -103,7 +103,7 @@
     "id": "cjc-1295-dac-reference-material",
     "name": "CJC-1295 + DAC",
     "category": "Blends",
-    "description": "CJC-1295 + DAC reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Long-acting growth-hormone secretagogue studied for sustained GH-release research.",
     "variants": [
       {
         "size": "10mg",
@@ -120,16 +120,16 @@
     "id": "cagrilintide-analytical-reference-standard",
     "name": "Cagrilintide",
     "category": "Single compounds",
-    "description": "Cagrilintide reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Amylin-analog research peptide studied for appetite-regulation and metabolic pathways.",
     "variants": [
       {
         "size": "5mg",
-        "price": 4699,
+        "price": 4999,
         "stock": 18
       },
       {
         "size": "10mg",
-        "price": 7699,
+        "price": 8999,
         "stock": 22
       }
     ],
@@ -146,7 +146,7 @@
     "variants": [
       {
         "size": "5mg",
-        "price": 3999,
+        "price": 2999,
         "stock": 18
       },
       {
@@ -169,16 +169,16 @@
     "id": "tb-500-reference-material",
     "name": "TB-500",
     "category": "Single compounds",
-    "description": "TB-500 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Thymosin beta-4 fragment studied for tissue repair, flexibility, and injury-recovery research.",
     "variants": [
       {
         "size": "5mg",
-        "price": 3999,
+        "price": 100,
         "stock": 18
       },
       {
         "size": "10mg",
-        "price": 5699,
+        "price": 5499,
         "stock": 22
       }
     ],
@@ -200,7 +200,7 @@
       },
       {
         "size": "100mg",
-        "price": 6699,
+        "price": 6499,
         "stock": 22
       }
     ],
@@ -217,12 +217,12 @@
     "variants": [
       {
         "size": "5mg",
-        "price": 5199,
+        "price": 6999,
         "stock": 0
       },
       {
         "size": "10mg",
-        "price": 9699,
+        "price": 10499,
         "stock": 0
       }
     ],
@@ -256,7 +256,7 @@
     "variants": [
       {
         "size": "1mg",
-        "price": 7699,
+        "price": 9499,
         "stock": 18
       }
     ],
@@ -273,7 +273,7 @@
     "variants": [
       {
         "size": "5mg",
-        "price": 3999,
+        "price": 5499,
         "stock": 18
       },
       {
@@ -295,7 +295,7 @@
     "variants": [
       {
         "size": "10mg",
-        "price": 6999,
+        "price": 7999,
         "stock": 18
       }
     ],
@@ -308,7 +308,7 @@
     "id": "ipamorelin-analytical-reference-standard",
     "name": "Ipamorelin",
     "category": "Single compounds",
-    "description": "Ipamorelin reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Selective growth-hormone secretagogue studied for GH-release and recovery research.",
     "variants": [
       {
         "size": "5mg",
@@ -334,7 +334,7 @@
     "variants": [
       {
         "size": "10mg",
-        "price": 3999,
+        "price": 4499,
         "stock": 0
       }
     ],
@@ -351,12 +351,12 @@
     "variants": [
       {
         "size": "5mg",
-        "price": 3299,
+        "price": 3999,
         "stock": 18
       },
       {
         "size": "10mg",
-        "price": 4199,
+        "price": 4499,
         "stock": 22
       }
     ],
@@ -369,7 +369,7 @@
     "id": "semax-selank-blend-reference-material",
     "name": "Semax / Selank Solution",
     "category": "Blends",
-    "description": "Semax / Selank Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Blended nootropic and anxiolytic research peptide combination studied for focus and stress-response pathways.",
     "variants": [
       {
         "size": "10mg",
@@ -390,7 +390,7 @@
     "variants": [
       {
         "size": "10mg",
-        "price": 3999,
+        "price": 5499,
         "stock": 18
       }
     ],
@@ -403,11 +403,11 @@
     "id": "melanotan-ii-analytical-reference-standard",
     "name": "Melanotan II",
     "category": "Single compounds",
-    "description": "Melanotan II reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Melanocortin research peptide studied for pigmentation and skin-response pathways.",
     "variants": [
       {
         "size": "10mg",
-        "price": 3999,
+        "price": 4499,
         "stock": 18
       }
     ],
@@ -420,11 +420,11 @@
     "id": "melanotan-i-afamelanotide-analytical-reference-standard",
     "name": "Melanotan I",
     "category": "Single compounds",
-    "description": "Melanotan I reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Afamelanotide research peptide studied for photoprotection and skin-pigmentation pathways.",
     "variants": [
       {
         "size": "10mg",
-        "price": 3999,
+        "price": 4999,
         "stock": 18
       }
     ],
@@ -441,12 +441,12 @@
     "variants": [
       {
         "size": "10mg",
-        "price": 4699,
+        "price": 4999,
         "stock": 0
       },
       {
         "size": "40mg",
-        "price": 14199,
+        "price": 13499,
         "stock": 0
       }
     ],
@@ -459,11 +459,11 @@
     "id": "nad-plus-reference-material",
     "name": "NAD+",
     "category": "Blends",
-    "description": "Stabilized NAD+ research formulation.",
+    "description": "Stabilized NAD+ research formulation studied for cellular-energy and longevity pathways.",
     "variants": [
       {
         "size": "500mg",
-        "price": 7699,
+        "price": 7499,
         "stock": 18
       }
     ],
@@ -476,11 +476,11 @@
     "id": "glutathione-gsh-analytical-reference-standard",
     "name": "Glutathione GSH",
     "category": "Single compounds",
-    "description": "Glutathione GSH reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Master-antioxidant research compound studied for oxidative-stress and cellular-detoxification pathways.",
     "variants": [
       {
         "size": "1500mg",
-        "price": 7299,
+        "price": 9499,
         "stock": 18
       }
     ],
@@ -493,11 +493,11 @@
     "id": "5-amino-1mq-reference-material",
     "name": "5-Amino-1MQ",
     "category": "Single compounds",
-    "description": "5-Amino-1MQ research compound.",
+    "description": "NNMT-inhibitor research compound studied for metabolic and fat-loss pathways.",
     "variants": [
       {
         "size": "50mg",
-        "price": 5699,
+        "price": 11999,
         "stock": 18
       }
     ],
@@ -514,12 +514,12 @@
     "variants": [
       {
         "size": "10mg",
-        "price": 11699,
+        "price": 8999,
         "stock": 18
       },
       {
         "size": "20mg",
-        "price": 21699,
+        "price": 15999,
         "stock": 22
       }
     ],
@@ -532,11 +532,11 @@
     "id": "bpc-157-tb-500-kpv-research-blend",
     "name": "BPC-157 / TB-500 / KPV / GHK-Cu",
     "category": "Blends",
-    "description": "BPC-157 / TB-500 / KPV / GHK-Cu reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Blended tissue-repair and anti-inflammatory research peptide combination studied for gut, skin, and recovery pathways.",
     "variants": [
       {
         "size": "80mg",
-        "price": 13699,
+        "price": 10999,
         "stock": 18
       }
     ],
@@ -549,11 +549,11 @@
     "id": "bpc-157-ghk-cu-tb-500-research-blend",
     "name": "BPC-157 / GHK-Cu / TB-500",
     "category": "Blends",
-    "description": "BPC-157 / GHK-Cu / TB-500 reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Blended tissue-repair and skin-remodeling research peptide combination studied for recovery and collagen pathways.",
     "variants": [
       {
         "size": "70mg",
-        "price": 12199,
+        "price": 10499,
         "stock": 0
       }
     ],
@@ -566,11 +566,11 @@
     "id": "adamax-research-material",
     "name": "ADAMAX Solution",
     "category": "Solutions",
-    "description": "ADAMAX Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Metabolic-research peptide blend studied for fat-metabolism and body-composition pathways, supplied pre-dissolved.",
     "variants": [
       {
         "size": "10mg 7.5mL",
-        "price": 11999,
+        "price": 13499,
         "stock": 18
       }
     ],
@@ -583,11 +583,11 @@
     "id": "pt-141-solution-reference-material",
     "name": "PT-141 Solution",
     "category": "Solutions",
-    "description": "PT-141 Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Melanocortin skin and sexual-response research peptide, supplied pre-dissolved.",
     "variants": [
       {
         "size": "10mg 7.5mL",
-        "price": 8999,
+        "price": 10499,
         "stock": 18
       }
     ],
@@ -600,11 +600,11 @@
     "id": "semax-solution-reference-material",
     "name": "Semax Solution",
     "category": "Solutions",
-    "description": "Semax Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Nootropic research peptide studied for neurocognitive pathways and focus, supplied pre-dissolved.",
     "variants": [
       {
         "size": "10mg 7.5mL",
-        "price": 8999,
+        "price": 10499,
         "stock": 18
       }
     ],
@@ -617,11 +617,11 @@
     "id": "selank-solution-reference-material",
     "name": "Selank Solution",
     "category": "Solutions",
-    "description": "Selank Solution reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.",
+    "description": "Anxiolytic research peptide studied for stress-response and neurocognitive pathways, supplied pre-dissolved.",
     "variants": [
       {
         "size": "10mg 7.5mL",
-        "price": 8999,
+        "price": 10488,
         "stock": 18
       }
     ],

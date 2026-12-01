@@ -13,8 +13,9 @@ blend.name = 'BPC-157 + TB-500'; blend.image='/images/bpc-tb.webp'; blend.imageS
 if (!blend.variants.some(v=>v.size==='5/5mg')) blend.variants.unshift({size:'5/5mg',price:7499,stock:22});
 products.push({id:'tesamorelin-ipamorelin',name:'Tesamorelin + Ipamorelin',category:'Blends',description:'Research peptide studied for blended growth hormone secretagogue, growth hormone release, body composition, and visceral fat pathways.',variants:[{size:'6/2mg',price:8999,stock:16},{size:'12/4mg',price:14999,stock:0}],image:'/images/tesa-ipa.webp',imageSize:'6/2mg',eligible:true,code:'AC-034'});
 products.push({id:'bac-water',name:'BAC Water',category:'Laboratory essentials',description:'Optional laboratory accessory. Follow the accompanying documentation for appropriate research handling.',variants:[{size:'10mL',price:1899,stock:50}],image:'/images/reference-vial.webp',imageSize:null,eligible:false,code:'AC-035',addon:true});
-for(const [id,image] of [['retatrutide-reference-material','pg-rt'],['tirzepatide-reference-material','pg-trz']]){const product=products.find(p=>p.id===id)!;product.image='/images/'+image+'.webp';product.imageSize='10mg';product.description='Reference material for qualified in-vitro laboratory research. Select the presentation that matches your research specification.';}
-products.find(p=>p.id==='retatrutide-reference-material')!.description='Triple-agonist GLP-1 research peptide.';
+for(const [id,image] of [['retatrutide-reference-material','pg-rt'],['tirzepatide-reference-material','pg-trz']]){const product=products.find(p=>p.id===id)!;product.image='/images/'+image+'.webp';product.imageSize='10mg';}
+products.find(p=>p.id==='retatrutide-reference-material')!.description='Triple-agonist GLP-1 research peptide studied for metabolic, appetite-regulation, and glycemic-control pathways.';
+products.find(p=>p.id==='tirzepatide-reference-material')!.description='Dual GIP/GLP-1 receptor agonist studied for metabolic and glycemic-control research.';
 export const catalog = products.filter(p=>!p.addon);
 let injectedCustomIds=new Set<string>();
 /** Keeps `products`/`catalog` in sync with browser-admin-added products and hidden (delisted) ids. Mutates in place so existing imports see the change. */
@@ -24,9 +25,13 @@ export function syncCustomCatalog(customProducts:Product[]=[],hiddenIds:string[]
  for(const cp of customProducts){const i=products.findIndex(p=>p.id===cp.id);if(i>=0)products[i]=cp;else products.push(cp);}
  catalog.length=0;catalog.push(...products.filter(p=>!p.addon&&!hiddenIds.includes(p.id)));
 }
-export const featuredIds = [ghk.id,'retatrutide-reference-material','tirzepatide-reference-material'];
+export const featuredIds = [ghk.id,'retatrutide-reference-material','tirzepatide-reference-material','bpc-157-analytical-reference-standard','semaglutide-reference-material','tb-500-reference-material'];
 export const featured = featuredIds.map(id=>products.find(p=>p.id===id)!);
 export const featuredRank=(id:string)=>{const index=featuredIds.indexOf(id);return index<0?999:index;};
+/** Sum of every mg quantity in a size string ("5/5mg" -> 10). Returns null for sizes with no mg component (pre-made mL solutions). */
+const totalMg=(size:string):number|null=>{if(/ml/i.test(size))return null;const nums=size.match(/[\d.]+/g);if(!nums)return null;const sum=nums.reduce((n,v)=>n+parseFloat(v),0);return sum>0?sum:null;};
+/** Recommended reconstitution volume: 1mL per 10mg, capped at 2mL once total content exceeds 20mg. Null means the vial is already supplied as a solution. */
+export const reconstitutionVolume=(size:string):string|null=>{const mg=totalMg(size);if(mg==null)return null;const ml=mg>20?2:Math.round(mg/10*10)/10;return `${ml}mL bacteriostatic or sterile water`;};
 export type ProductDetails={name:string;slug:string;aliases:string[]};
 export const publishedCatalog=published as {products:Record<string,ProductDetails>;prices:Record<string,number>};
 for(const p of products){const detail=publishedCatalog.products[p.id];p.slug=detail?.slug||p.id;p.aliases=detail?.aliases??[];if(detail?.name)p.name=detail.name;for(const v of p.variants){const price=publishedCatalog.prices[`${p.id}|${v.size}`];if(Number.isInteger(price)&&price>0)v.price=price;}}

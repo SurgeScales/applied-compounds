@@ -10,7 +10,7 @@ import { ProductCard } from './Catalog';
 import { BundleGrid, FAQ } from './Pages';
 import { Reveal } from './Reveal';
 
-const categories = ['Featured', 'Single compounds', 'Blends', 'Solutions'];
+const categories = ['Best sellers', 'Single compounds', 'Blends', 'Solutions'];
 
 function SectionBreak() {
   return <Reveal className="section-break"><div className="section-break-inner">
@@ -21,9 +21,10 @@ function SectionBreak() {
 
 export function Home() {
   const router = useRouter();
-  const [category, setCategory] = useState('Featured');
+  const [category, setCategory] = useState('Best sellers');
   const [query, setQuery] = useState('');
-  const selection = category === 'Featured' ? featured : catalog.filter(p => p.category === category).slice(0, 4);
+  const isBestSellers = category === 'Best sellers';
+  const selection = isBestSellers ? featured : catalog.filter(p => p.category === category).slice(0, 4);
   const tabsRef = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
   useLayoutEffect(() => {
@@ -56,15 +57,15 @@ export function Home() {
     </section>
 
     <section className="container ed-shop" id="explore-materials">
-      <div className="ed-section-heading"><div><p className="eyebrow">02 / THE MATERIAL INDEX</p><h2>Find your next material.</h2></div><p>{catalog.length} reference materials.<br/>Find the compound. Choose the size.</p></div>
+      <div className="ed-section-heading"><div><p className="eyebrow">{isBestSellers ? '02 / BEST SELLERS' : '02 / THE MATERIAL INDEX'}</p><h2>{isBestSellers ? 'Our best sellers.' : 'Find your next material.'}</h2></div><p>{isBestSellers ? <>Our top {featured.length} most-ordered research materials.<br/>Chosen by researchers, again and again.</> : <>{catalog.length} reference materials.<br/>Find the compound. Choose the size.</>}</p></div>
       <div className="ed-shop-tools">
         <div className="ed-category-tabs" ref={tabsRef} role="group" aria-label="Explore material categories">{categories.map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}<span className="tab-indicator" aria-hidden="true" style={{transform:`translateX(${indicator.left}px)`,width:indicator.width}}/></div>
         <form className="ed-finder" onSubmit={e => {e.preventDefault();router.push('/products?q=' + encodeURIComponent(query.trim()));}}>
           <Search size={18}/><label htmlFor="home-compound-search" className="sr-only">Find a compound</label><input id="home-compound-search" placeholder="Find a compound…" value={query} onChange={e => setQuery(e.target.value)}/><button aria-label="Search the material index"><ArrowRight size={19}/></button>
         </form>
       </div>
-      <div className={`product-grid ${category==='Featured'?'priority-products':''}`} aria-live="polite">{selection.map((p,i) => <ProductCard product={p} key={p.id} style={{animationDelay:`${Math.min(i,8)*40}ms`}}/>)}</div>
-      <div className="ed-shop-bottom"><span>Choose any size to see its price, including sold-out presentations.</span><Link href={category === 'Featured' ? '/products' : '/products?category=' + encodeURIComponent(category)} className="text-link">{category === 'Featured' ? 'View all materials' : 'View all ' + category.toLowerCase()}<ArrowRight size={18}/></Link></div>
+      <div className={`product-grid ${isBestSellers?'priority-products':''}`} aria-live="polite">{selection.map((p,i) => <ProductCard product={p} key={p.id} style={{animationDelay:`${Math.min(i,8)*40}ms`}}/>)}</div>
+      <div className="ed-shop-bottom"><span>Choose any size to see its price, including sold-out presentations.</span><Link href={isBestSellers ? '/products' : '/products?category=' + encodeURIComponent(category)} className="text-link">{isBestSellers ? 'View all materials' : 'View all ' + category.toLowerCase()}<ArrowRight size={18}/></Link></div>
     </section>
 
     <SectionBreak/>
