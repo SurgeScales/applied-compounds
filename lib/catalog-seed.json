@@ -24,7 +24,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-001"
+    "code": "AC-001",
+    "researchFocus": "Metabolic & weight-management research"
   },
   {
     "id": "tirzepatide-reference-material",
@@ -46,7 +47,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-002"
+    "code": "AC-002",
+    "researchFocus": "Metabolic & glycemic-control research"
   },
   {
     "id": "semaglutide-reference-material",
@@ -63,7 +65,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-003"
+    "code": "AC-003",
+    "researchFocus": "Metabolic & appetite research"
   },
   {
     "id": "pt-141-reference-material",
@@ -80,7 +83,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-004"
+    "code": "AC-004",
+    "researchFocus": "Skin & sexual-response research"
   },
   {
     "id": "ss-31-reference-material",
@@ -97,7 +101,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-005"
+    "code": "AC-005",
+    "researchFocus": "Mitochondrial & cellular-energy research"
   },
   {
     "id": "cjc-1295-dac-reference-material",
@@ -114,7 +119,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-006"
+    "code": "AC-006",
+    "researchFocus": "Growth hormone & recovery research"
   },
   {
     "id": "cagrilintide-analytical-reference-standard",
@@ -136,7 +142,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-007"
+    "code": "AC-007",
+    "researchFocus": "Metabolic & appetite research"
   },
   {
     "id": "bpc-157-analytical-reference-standard",
@@ -163,7 +170,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-008"
+    "code": "AC-008",
+    "researchFocus": "Tissue repair & recovery research"
   },
   {
     "id": "tb-500-reference-material",
@@ -185,7 +193,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-009"
+    "code": "AC-009",
+    "researchFocus": "Tissue repair & recovery research"
   },
   {
     "id": "ghk-cu-analytical-reference-standard",
@@ -207,7 +216,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-010"
+    "code": "AC-010",
+    "researchFocus": "Skin & collagen research"
   },
   {
     "id": "thymosin-alpha-1-analytical-reference-standard",
@@ -229,7 +239,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-011"
+    "code": "AC-011",
+    "researchFocus": "Immune-support research"
   },
   {
     "id": "kpv-analytical-reference-standard",
@@ -246,7 +257,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-012"
+    "code": "AC-012",
+    "researchFocus": "Inflammatory-pathway research"
   },
   {
     "id": "igf-1-lr3-reference-material",
@@ -263,7 +275,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-013"
+    "code": "AC-013",
+    "researchFocus": "Muscle & tissue-repair research"
   },
   {
     "id": "tesamorelin-reference-material",
@@ -285,7 +298,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-014"
+    "code": "AC-014",
+    "researchFocus": "Growth hormone & body-composition research"
   },
   {
     "id": "cjc-1295-ipamorelin-blend-reference-material",
@@ -302,7 +316,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-015"
+    "code": "AC-015",
+    "researchFocus": "Growth hormone & recovery research"
   },
   {
     "id": "ipamorelin-analytical-reference-standard",
@@ -324,7 +339,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-016"
+    "code": "AC-016",
+    "researchFocus": "Growth hormone & recovery research"
   },
   {
     "id": "semax-analytical-reference-standard",
@@ -341,7 +357,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-017"
+    "code": "AC-017",
+    "researchFocus": "Cognitive & focus research"
   },
   {
     "id": "selank-analytical-reference-standard",
@@ -363,7 +380,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-018"
+    "code": "AC-018",
+    "researchFocus": "Stress-response & cognitive research"
   },
   {
     "id": "semax-selank-blend-reference-material",
@@ -380,7 +398,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": false,
-    "code": "AC-019"
+    "code": "AC-019",
+    "researchFocus": "Cognitive & stress-response research"
   },
   {
     "id": "epithalon-analytical-reference-standard",
@@ -397,7 +416,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-020"
+    "code": "AC-020",
+    "researchFocus": "Anti-aging & longevity research"
   },
   {
     "id": "melanotan-ii-analytical-reference-standard",
@@ -414,7 +434,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-021"
+    "code": "AC-021",
+    "researchFocus": "Skin & pigmentation research"
   },
   {
     "id": "melanotan-i-afamelanotide-analytical-reference-standard",
@@ -431,7 +452,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-022"
+    "code": "AC-022",
+    "researchFocus": "Skin & photoprotection research"
   },
   {
     "id": "mots-c-analytical-reference-standard",
@@ -453,7 +475,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-023"
+    "code": "AC-023",
+    "researchFocus": "Metabolic & longevity research"
   },
   {
     "id": "nad-plus-reference-material",
@@ -470,7 +493,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-024"
+    "code": "AC-024",
+    "researchFocus": "Cellular-energy & longevity research"
   },
   {
     "id": "glutathione-gsh-analytical-reference-standard",
@@ -487,7 +511,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-025"
+    "code": "AC-025",
+    "researchFocus": "Antioxidant & detoxification research"
   },
   {
     "id": "5-amino-1mq-reference-material",
@@ -504,7 +529,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-026"
+    "code": "AC-026",
+    "researchFocus": "Metabolic & fat-loss research"
   },
   {
     "id": "bpc-157-tb-500-research-blend",
@@ -526,7 +552,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-027"
+    "code": "AC-027",
+    "researchFocus": "Tissue repair & recovery research"
   },
   {
     "id": "bpc-157-tb-500-kpv-research-blend",
@@ -543,7 +570,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-028"
+    "code": "AC-028",
+    "researchFocus": "Tissue repair & anti-inflammatory research"
   },
   {
     "id": "bpc-157-ghk-cu-tb-500-research-blend",
@@ -560,7 +588,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": true,
-    "code": "AC-029"
+    "code": "AC-029",
+    "researchFocus": "Tissue repair & skin research"
   },
   {
     "id": "adamax-research-material",
@@ -577,7 +606,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": false,
-    "code": "AC-030"
+    "code": "AC-030",
+    "researchFocus": "Metabolic & body-composition research"
   },
   {
     "id": "pt-141-solution-reference-material",
@@ -594,7 +624,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": false,
-    "code": "AC-031"
+    "code": "AC-031",
+    "researchFocus": "Skin & sexual-response research"
   },
   {
     "id": "semax-solution-reference-material",
@@ -611,7 +642,8 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": false,
-    "code": "AC-032"
+    "code": "AC-032",
+    "researchFocus": "Cognitive & focus research"
   },
   {
     "id": "selank-solution-reference-material",
@@ -628,6 +660,7 @@
     "image": "/images/reference-vial.webp",
     "imageSize": null,
     "eligible": false,
-    "code": "AC-033"
+    "code": "AC-033",
+    "researchFocus": "Stress-response & cognitive research"
   }
 ]

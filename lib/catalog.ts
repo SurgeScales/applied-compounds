@@ -1,7 +1,7 @@
 import seed from './catalog-seed.json';
 import published from '@/config/catalog-overrides.json';
 export type Variant = { size: string; price: number; stock: number };
-export type Product = { id: string; slug?:string; aliases?:string[]; name: string; category: string; description: string; variants: Variant[]; image: string; imageSize: string | null; eligible: boolean; code: string; addon?: boolean };
+export type Product = { id: string; slug?:string; aliases?:string[]; name: string; category: string; description: string; researchFocus?: string; variants: Variant[]; image: string; imageSize: string | null; eligible: boolean; code: string; addon?: boolean };
 export const products: Product[] = seed.map(p => ({...p, name: p.name === 'GIP-SM' ? 'Semaglutide' : p.name}));
 const ghk = products.find(p => p.id.startsWith('ghk-cu'))!;
 ghk.image = '/images/ghk-cu.webp'; ghk.imageSize = '50mg';
@@ -11,7 +11,7 @@ mots.image = '/images/mots-c.webp'; mots.imageSize = '10mg';
 const blend = products.find(p=>p.id === 'bpc-157-tb-500-research-blend')!;
 blend.name = 'BPC-157 + TB-500'; blend.image='/images/bpc-tb.webp'; blend.imageSize='5/5mg';
 if (!blend.variants.some(v=>v.size==='5/5mg')) blend.variants.unshift({size:'5/5mg',price:7499,stock:22});
-products.push({id:'tesamorelin-ipamorelin',name:'Tesamorelin + Ipamorelin',category:'Blends',description:'Research peptide studied for blended growth hormone secretagogue, growth hormone release, body composition, and visceral fat pathways.',variants:[{size:'6/2mg',price:8999,stock:16},{size:'12/4mg',price:14999,stock:0}],image:'/images/tesa-ipa.webp',imageSize:'6/2mg',eligible:true,code:'AC-034'});
+products.push({id:'tesamorelin-ipamorelin',name:'Tesamorelin + Ipamorelin',category:'Blends',description:'Research peptide studied for blended growth hormone secretagogue, growth hormone release, body composition, and visceral fat pathways.',researchFocus:'Growth hormone & body-composition research',variants:[{size:'6/2mg',price:8999,stock:16},{size:'12/4mg',price:14999,stock:0}],image:'/images/tesa-ipa.webp',imageSize:'6/2mg',eligible:true,code:'AC-034'});
 products.push({id:'bac-water',name:'BAC Water',category:'Laboratory essentials',description:'Optional laboratory accessory. Follow the accompanying documentation for appropriate research handling.',variants:[{size:'10mL',price:1899,stock:50}],image:'/images/reference-vial.webp',imageSize:null,eligible:false,code:'AC-035',addon:true});
 for(const [id,image] of [['retatrutide-reference-material','pg-rt'],['tirzepatide-reference-material','pg-trz']]){const product=products.find(p=>p.id===id)!;product.image='/images/'+image+'.webp';product.imageSize='10mg';}
 products.find(p=>p.id==='retatrutide-reference-material')!.description='Triple-agonist GLP-1 research peptide studied for metabolic, appetite-regulation, and glycemic-control pathways.';
