@@ -302,3 +302,19 @@
   .hero2-copy h1{font-size:44px}
   .bento-reward-levels{grid-template-columns:1fr 1fr;gap:14px}
 }
+.construction-screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center;background:var(--paper)}
+.construction-mark{width:76px;height:76px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;box-shadow:0 10px 30px #16413b14}
+.construction-mark svg{width:34px;height:34px;animation:construction-spin 2.6s linear infinite}
+@media(prefers-reduced-motion:reduce){.construction-mark svg{animation:none}}
+@keyframes construction-spin{to{transform:rotate(360deg)}}
+.construction-word{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink);margin-top:4px}
+.construction-word span{color:var(--muted);font-weight:500}
+.construction-screen h1{font-size:clamp(34px,5vw,48px);margin-top:6px}
+.construction-sub{max-width:420px;font-size:14px;line-height:1.7;color:var(--muted)}
+.construction-form{display:flex;gap:10px;margin-top:10px;width:100%;max-width:340px}
+.construction-form input{flex:1;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;text-align:center}
+.construction-form input:focus-visible{outline:3px solid #2cb198;outline-offset:2px}
+.construction-form button{min-height:50px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:600}
+.construction-form button:hover{background:#238a7e}
+.construction-error{font-size:12px;color:#b3261e;margin-top:-6px}
+@media(max-width:480px){.construction-form{flex-direction:column}.construction-form button{width:100%}}
