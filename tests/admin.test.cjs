@@ -40,5 +40,5 @@ test('invalid or colliding product URLs are rejected without partial edits',asyn
 test('featured order and resetting local product names retain the published catalog',async()=>{
  const t=setup();await t.call('catalog-details','PATCH',{id:'retatrutide-reference-material',name:'Temporary',urlSlug:'temporary'});
  const cat=t.load(path.join(t.root,'lib/catalog.ts')),settings=t.load(path.join(t.root,'lib/demo-settings.ts'));settings.applyDemoSettings({});
- assert.deepEqual(Array.from(cat.featured,p=>p.name),['GHK-Cu','AC-RT','AC-TRZ']);assert.equal(cat.findProductBySlug('temporary'),undefined);assert.equal(cat.findProductBySlug('pg-rt').name,'AC-RT');assert.ok(cat.routes.includes('products/pg-rt'));assert.ok(cat.routes.includes('products/pg-trz'));assert.equal(settings.slugFromName(' PG R / T '),'pg-r-t');
+ assert.deepEqual(Array.from(cat.featured,p=>p.name),['GHK-Cu','AC-RT','AC-TRZ','BPC-157','Semaglutide','TB-500']);assert.equal(cat.findProductBySlug('temporary'),undefined);assert.equal(cat.findProductBySlug('pg-rt').name,'AC-RT');assert.ok(cat.routes.includes('products/pg-rt'));assert.ok(cat.routes.includes('products/pg-trz'));assert.equal(settings.slugFromName(' PG R / T '),'pg-r-t');
 });

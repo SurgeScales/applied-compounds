@@ -28,9 +28,8 @@ export function normalizeCart(input:Line[],stock:StockOverrides={},list:Product[
 export function shippingProtection(orderTotal:number,enabled=false) { return enabled && orderTotal>0 ? 699+Math.round(orderTotal*0.05) : 0; }
 export function pricing(lines:Line[],coupon='',list:Product[]=products,protectionEnabled=false) {
   const subtotal=listSubtotal(lines,list);
-  const spendTier=subtotal>=30000;
-  const volume=lines.reduce((sum,l)=>sum+(l.gift?0:Math.round((variantOf(l,list)?.price??0)*l.quantity*tierPercent(l.quantity)/100)),0);
-  const discount=spendTier?Math.round(subtotal*.1):volume;
+  const spendTier=false; // Automatic multi-vial/spend-tier % discounts are paused for now, per launch scope — coupon codes still work below.
+  const discount=0;
   const bac=lines.some(l=>!l.gift&&l.id!=='bac-water')?lines.filter(l=>l.id==='bac-water'&&!l.gift).reduce((sum,l)=>sum+Math.round((variantOf(l,list)?.price??0)*l.quantity*.5),0):0;
   const base=Math.max(0,subtotal-discount-bac);
   const couponDiscount=Math.round(base*couponPercent(coupon)/100);

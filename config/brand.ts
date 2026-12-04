@@ -4,6 +4,6 @@ export const brand = {
   demo: true,
   currency: 'USD',
   storageKey: 'applied-compounds-demo-v1',
-  notice: 'Preview store · Sample pricing & availability · No payments or emails sent',
+  notice: 'Research materials for qualified in-vitro laboratory use only.',
   intendedUse: 'For qualified in-vitro laboratory research only. Not for human or animal consumption.',
 };

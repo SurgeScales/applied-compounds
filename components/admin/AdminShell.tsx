@@ -2,12 +2,13 @@
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useState} from 'react';
-import {LayoutDashboard,Plus,ShoppingBag,Users,Package,DollarSign,ArrowLeftRight,Mail,Handshake,FileCheck,Bot,Settings,ArrowUpRight,Menu,X,Search} from 'lucide-react';
+import {LayoutDashboard,Plus,ShoppingBag,Users,Package,DollarSign,ArrowLeftRight,Mail,Handshake,FileCheck,Bot,Settings,ArrowUpRight,Menu,X,Search,Database} from 'lucide-react';
 import {useStore} from '@/lib/store';
 const groups=[
  {label:'OVERVIEW',items:[['dashboard','Dashboard',LayoutDashboard],['new-sale','New Sale',Plus]]},
- {label:'COMMERCE',items:[['orders','Orders',ShoppingBag],['customers','Site Users',Users],['inventory','Inventory',Package],['catalog-pricing','Catalog & Pricing',DollarSign],['movements','Movements',ArrowLeftRight]]},
- {label:'RELATIONSHIPS',items:[['newsletter','Newsletter',Mail],['affiliates','Affiliates',Handshake]]},
+ {label:'LIVE BACKEND',items:[['live-orders','Live orders',Database],['live-inventory','Live inventory',Package]]},
+ {label:'COMMERCE (DEMO)',items:[['orders','Orders',ShoppingBag],['customers','Site Users',Users],['inventory','Inventory',Package],['catalog-pricing','Catalog & Pricing',DollarSign],['movements','Movements',ArrowLeftRight]]},
+ {label:'RELATIONSHIPS (DEMO)',items:[['newsletter','Newsletter',Mail],['affiliates','Affiliates',Handshake]]},
  {label:'RESOURCES',items:[['coa','COA Manager',FileCheck],['ai-companion','AI Companion',Bot],['settings','Settings',Settings]]},
 ] as const;
 export function AdminShell({title,subtitle='',children}:{title:string;subtitle?:string;icon?:React.ReactNode;children:React.ReactNode}){

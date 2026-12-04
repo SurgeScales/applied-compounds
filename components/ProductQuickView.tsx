@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Plus, Package } from 'lucide-react';
 import { Product, firstAvailable, formatMoney as money } from '@/lib/catalog';
-import { stockOf, tierPercent } from '@/lib/commerce';
+import { stockOf } from '@/lib/commerce';
 import { useStore } from '@/lib/store';
 import { Modal, Quantity } from './Shared';
 
@@ -15,8 +15,7 @@ export function ProductQuickView({ product: p, onClose }: { product: Product; on
   const [qty, setQty] = useState(1);
   const v = p.variants.find(v => v.size === size)!;
   const stock = stockOf(p.id, size, store.data.stock);
-  const percent = tierPercent(qty);
-  const total = Math.round(v.price * qty * (1 - percent / 100));
+  const total = v.price * qty;
   return <Modal title={p.name} onClose={onClose}>
     <div className="modal-body">
       <img src={p.image} alt={p.imageSize ? `${p.name} ${p.imageSize} reference vial` : `${p.name} reference vial`} width="900" height="900" style={{ width: '100%', borderRadius: 12, marginBottom: 16 }} />
