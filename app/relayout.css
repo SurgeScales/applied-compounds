@@ -344,4 +344,7 @@
 .affiliate-stats strong{font-size:26px;font-weight:500}
 .affiliate-stats span{font-size:11px;color:#659c94}
 .small-note{font-size:11px!important;margin-top:-10px;margin-bottom:20px}
+.contact-details{display:flex;flex-direction:column;gap:12px;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.contact-details p{display:flex;align-items:center;gap:13px;font-size:13px;color:var(--ink)}
+.contact-details svg{color:#5eb4a7;flex-shrink:0}
 @media(max-width:600px){.affiliate-stats{grid-template-columns:1fr}}
