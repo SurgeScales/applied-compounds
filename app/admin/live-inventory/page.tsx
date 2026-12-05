@@ -24,11 +24,14 @@ export default function LiveInventoryPage() {
   };
 
   return (
-    <AdminShell title="Live inventory" subtitle="Real stock levels, backed by the production database">
-      {authRequired && <div className="admin-demo-notice">Admin login isn't configured yet (ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_SESSION_SECRET) — see docs/BACKEND_SETUP.md. Until it is, this page can't authenticate even in development.</div>}
-      {!authRequired && !configured && <div className="admin-demo-notice">The live database isn't connected yet (DATABASE_URL is unset), and it hasn't been seeded — see docs/BACKEND_SETUP.md. This page will populate once that's done.</div>}
-      {loading ? <p>Loading…</p> : !items.length ? <p>No live inventory rows yet. Run the seed script after provisioning the database.</p> : (
+    <AdminShell title="Stock levels" subtitle="How much of each material you actually have, right now" live>
+      {authRequired && <div className="admin-demo-notice">Sign-in isn't fully set up yet, so this page can't check who you are. Ask whoever built your site to finish the admin login setup (see docs/BACKEND_SETUP.md).</div>}
+      {!authRequired && !configured && <div className="admin-demo-notice">Your website isn't connected to its stock database yet, so there's nothing to show here. Ask whoever built your site to finish that connection (see docs/BACKEND_SETUP.md) — your products will appear automatically once it's done.</div>}
+      {loading ? <p>Loading…</p> : !items.length ? <p>Nothing here yet — once your store is connected, every product and size will show up automatically.</p> : (
         <div className="panel" style={{ padding: 0 }}>
+          <div className="row between" style={{ padding: '10px 16px', borderBottom: '1px solid var(--line)', fontSize: 11, color: 'var(--muted)' }}>
+            <span>Material</span><span>Price</span><span>In stock — use − / + to adjust</span>
+          </div>
           {items.map(item => (
             <div key={`${item.product_id}|${item.variant_size}`} className="row between" style={{ padding: '10px 16px', borderBottom: '1px solid var(--line)' }}>
               <span>{item.product_name} · {item.variant_size}</span>
@@ -37,6 +40,7 @@ export default function LiveInventoryPage() {
                 <button className="icon-button" onClick={() => adjust(item, -1)} aria-label={`Decrease ${item.product_name} ${item.variant_size} stock`}>−</button>
                 <strong>{item.stock}</strong>
                 <button className="icon-button" onClick={() => adjust(item, 1)} aria-label={`Increase ${item.product_name} ${item.variant_size} stock`}>+</button>
+                {item.stock <= item.min_stock && <span style={{ color: '#b9793a', fontSize: 11 }}>Running low</span>}
               </span>
             </div>
           ))}

@@ -1,7 +1,6 @@
 "use client";
 import { adminDemoRequest } from "@/lib/admin-demo";
 
-import {shippingProtection} from "@/lib/commerce";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -30,7 +29,6 @@ export default function NewSalePage() {
   const [channel, setChannel] = useState<typeof CHANNELS[number]>("in_person");
   const [payment, setPayment] = useState<typeof PAYMENTS[number]>("cash");
   const [discount, setDiscount] = useState(0);
-  const [protectionEnabled,setProtectionEnabled]=useState(false);
   const [note, setNote] = useState("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
@@ -67,9 +65,7 @@ export default function NewSalePage() {
   };
 
   const subtotal = cart.reduce((s, c) => s + c.lineTotal, 0);
-  const beforeProtection=Math.max(0,subtotal-discount);
-  const protection=shippingProtection(Math.round(beforeProtection*100),protectionEnabled)/100;
-  const total = beforeProtection+protection;
+  const total = Math.max(0,subtotal-discount);
 
   const submit = async () => {
     if (cart.length === 0) { alert("Add at least one product."); return; }
@@ -78,7 +74,7 @@ export default function NewSalePage() {
       const res = await adminDemoRequest("/api/admin/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ customer: customer || "Walk-in", contact, channel, payment, items: cart, subtotal, discount, total, note, protectionEnabled }),
+        body: JSON.stringify({ customer: customer || "Walk-in", contact, channel, payment, items: cart, subtotal, discount, total, note }),
       });
       if (res.ok) {
         setSuccess(true);
@@ -92,13 +88,13 @@ export default function NewSalePage() {
 
   if (success) {
     return (
-      <AdminShell subtitle="New Sale" title="Order Created">
+      <AdminShell subtitle="Practice — this doesn't touch your real orders or stock" title="Practice sale recorded">
         <div className="flex flex-col items-center justify-center h-64 gap-4">
           <div className="w-14 h-14 rounded-full bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center">
             <Check size={24} className="text-emerald-700" />
           </div>
-          <p className="text-base font-semibold text-slate-800">Order recorded successfully</p>
-          <p className="text-xs text-slate-500">Redirecting to orders…</p>
+          <p className="text-base font-semibold text-slate-800">Practice order recorded</p>
+          <p className="text-xs text-slate-500">Redirecting to practice orders…</p>
         </div>
       </AdminShell>
     );
@@ -107,7 +103,7 @@ export default function NewSalePage() {
   const inputClass = "w-full h-9 px-3 rounded-lg bg-[#faf8f5] border border-[#ebe6dc] text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500";
 
   return (
-    <AdminShell subtitle="Point of Sale" title="New Sale">
+    <AdminShell subtitle="Practice point of sale — doesn't touch your real orders or stock" title="Record a sale">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Product picker */}
         <div>
@@ -227,7 +223,6 @@ export default function NewSalePage() {
               </div>
             </div>
 
-            <label className="flex items-center justify-between gap-3 rounded-xl border border-[#ebe6dc] p-3"><span>Shipping protection <strong>{fmt(shippingProtection(Math.round(beforeProtection*100),true)/100)}</strong><small className="block text-xs">Optional · $6.99 + 5% of the discounted order</small></span><input type="checkbox" role="switch" aria-label="Shipping protection" checked={protectionEnabled} onChange={e=>setProtectionEnabled(e.target.checked)}/></label>
             <p className="font-semibold text-slate-600 uppercase tracking-wider text-[10px] pt-1">Transaction</p>
             <div>
               <label className="block text-slate-500 mb-1.5">Channel</label>

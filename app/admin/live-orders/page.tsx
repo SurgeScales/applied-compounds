@@ -7,6 +7,7 @@ type OrderItem = { product_id: string; variant_size: string; product_name: strin
 type Order = { order_number: string; status: string; customer_email: string; customer_name: string; subtotal_cents: number; shipping_cents: number; total_cents: number; quickbooks_payment_link: string | null; created_at: string; items: OrderItem[] };
 
 const STATUSES = ['awaiting_invoice', 'invoiced', 'paid', 'fulfilled', 'cancelled'] as const;
+const STATUS_LABELS: Record<string, string> = { awaiting_invoice: 'Awaiting invoice', invoiced: 'Invoice sent', paid: 'Paid', fulfilled: 'Shipped', cancelled: 'Cancelled' };
 const money = (cents: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
 
 export default function LiveOrdersPage() {
@@ -27,10 +28,10 @@ export default function LiveOrdersPage() {
   };
 
   return (
-    <AdminShell title="Live orders" subtitle="Real orders, backed by the production database">
-      {authRequired && <div className="admin-demo-notice">Admin login isn't configured yet (ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_SESSION_SECRET) — see docs/BACKEND_SETUP.md. Until it is, this page can't authenticate even in development.</div>}
-      {!authRequired && !configured && <div className="admin-demo-notice">The live database isn't connected yet (DATABASE_URL is unset) — see docs/BACKEND_SETUP.md. This page will populate once it's configured.</div>}
-      {loading ? <p>Loading…</p> : !orders.length ? <p>No live orders yet.</p> : (
+    <AdminShell title="Orders" subtitle="Every real order placed on your website" live>
+      {authRequired && <div className="admin-demo-notice">Sign-in isn't fully set up yet, so this page can't check who you are. Ask whoever built your site to finish the admin login setup (see docs/BACKEND_SETUP.md).</div>}
+      {!authRequired && !configured && <div className="admin-demo-notice">Your website isn't connected to its order database yet, so there's nothing to show here. Ask whoever built your site to finish that connection (see docs/BACKEND_SETUP.md) — orders will start appearing automatically once it's done.</div>}
+      {loading ? <p>Loading…</p> : !orders.length ? <p>No orders yet — they'll show up here as soon as a customer checks out.</p> : (
         <div className="admin-rail-bottom" style={{ display: 'block' }}>
           {orders.map(order => (
             <div key={order.order_number} className="panel" style={{ marginBottom: 12, padding: 16 }}>
@@ -44,7 +45,7 @@ export default function LiveOrdersPage() {
                   <strong>{money(order.total_cents)}</strong>
                   <div>
                     <select value={order.status} onChange={e => updateStatus(order.order_number, e.target.value)}>
-                      {STATUSES.map(s => <option key={s} value={s}>{s.replace('_', ' ')}</option>)}
+                      {STATUSES.map(s => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
                     </select>
                   </div>
                 </div>

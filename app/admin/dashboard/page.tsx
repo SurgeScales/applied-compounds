@@ -85,10 +85,10 @@ export default function DashboardPage() {
   const cardClass = "bg-[#ffffff] border border-[#ebe6dc] rounded-2xl p-5";
 
   return (
-    <AdminShell subtitle="Master Control" title="Operations">
+    <AdminShell subtitle="Practice numbers — see your real orders under “Your store” in the menu" title="Sales snapshot">
       {/* Header row */}
       <div className="flex items-center justify-between mb-6">
-        <p className="text-xs text-slate-500">Profit, pipeline, and reorder intelligence in one view.</p>
+        <p className="text-xs text-slate-500">A practice view of profit, pipeline, and reorder intelligence. For your real sales, open Orders under “Your store.”</p>
         <div className="flex items-center gap-1 bg-[#ffffff] border border-[#ebe6dc] rounded-lg p-1">
           {(["7d", "30d", "90d", "ytd"] as Range[]).map((r) => (
             <button

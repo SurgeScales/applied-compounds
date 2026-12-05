@@ -93,13 +93,10 @@
 .gallery-footer{border-radius:0 0 18px 18px}
 .variant-grid button{border-radius:10px;transition:border-color 160ms ease,transform 160ms var(--ease-out)}
 .variant-grid button:not([aria-pressed=true]):hover{transform:translateY(-2px)}
-.variant-grid button[aria-pressed=true]{box-shadow:0 10px 20px -12px rgba(27,106,95,.45);animation:variant-rubber-band 480ms var(--ease-out)}
-@keyframes variant-rubber-band{
+.variant-grid button[aria-pressed=true]{box-shadow:0 10px 20px -12px rgba(27,106,95,.45);animation:variant-pop 180ms var(--ease-out)}
+@keyframes variant-pop{
   0%{transform:scale(1)}
-  25%{transform:scaleX(1.18) scaleY(.85)}
-  45%{transform:scaleX(.92) scaleY(1.1)}
-  65%{transform:scaleX(1.06) scaleY(.96)}
-  85%{transform:scaleX(.98) scaleY(1.02)}
+  50%{transform:scale(1.045)}
   100%{transform:scale(1)}
 }
 @media (prefers-reduced-motion: reduce){

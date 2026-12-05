@@ -1,5 +1,6 @@
 import { query, withTransaction } from '../db';
 import { createInvoiceForOrder, isQuickBooksConnected } from '../quickbooks';
+import { isResendConfigured, sendOrderConfirmationEmail } from '../email';
 
 export type OrderLineInput = { productId: string; size: string; quantity: number };
 export type AddressInput = { name: string; line1: string; city: string; region: string; postalCode: string; country: string };
@@ -95,6 +96,16 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRecord>
 
   const created = await getOrderByNumber(orderNumber);
   if (!created) throw new Error('Order was created but could not be read back.');
+
+  if (isResendConfigured()) {
+    try {
+      await sendOrderConfirmationEmail(input.email, { orderNumber, totalCents: created.total_cents, paymentLink: created.quickbooks_payment_link });
+    } catch (error) {
+      // Order is already committed; this is best-effort and never blocks checkout.
+      console.error('Failed to send order confirmation email for', orderNumber, error);
+    }
+  }
+
   return created;
 }
 

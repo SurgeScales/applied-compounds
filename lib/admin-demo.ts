@@ -161,8 +161,8 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
     const items=body.items.map((line:Row)=>{const p=inv.find(p=>p._id===line.productId);if(!p)fail('Unknown inventory item.');const qty=numeric(line.qty,'Quantity',true),unitPrice=numeric(line.unitPrice,'Unit price');if(qty<1)fail('Quantity must be at least one.');needed.set(p!._id,(needed.get(p!._id)??0)+qty);return {productId:p!._id,sku:p!.sku,name:p!.name,dose:p!.dose,qty,unitPrice,lineTotal:round(qty*unitPrice),cogs:round(qty*p!.cost),catalogSlug:p!.catalogSlug};});
     for(const [id,qty]of needed){const p=inv.find(p=>p._id===id)!;if(qty>p.stock)fail(`${p.name} ${p.dose}: only ${p.stock} available.`);}
     const subtotal=round(items.reduce((n:number,l:Row)=>n+l.lineTotal,0)),discount=numeric(body.discount||0,'Discount');if(discount>subtotal)fail('Discount cannot exceed the subtotal.');
-    const shipping=numeric(body.shipping||0,'Shipping'),before=round(subtotal-discount+shipping),protection=body.protectionEnabled?round(6.99+Math.round(before*100*.05)/100):0,total=round(before+protection);
-    const order={_id:uid(),orderRef:'AC-'+Date.now().toString(36).toUpperCase(),customer:body.customer||'Walk-in',contact:body.contact||'',channel:body.channel||'in_person',payment:body.payment||'other',note:body.note||'',items,subtotal,discount,shipping,protection,total,netTotal:total,paymentFee:0,voided:false,createdAt:now()};
+    const shipping=numeric(body.shipping||0,'Shipping'),total=round(subtotal-discount+shipping);
+    const order={_id:uid(),orderRef:'AC-'+Date.now().toString(36).toUpperCase(),customer:body.customer||'Walk-in',contact:body.contact||'',channel:body.channel||'in_person',payment:body.payment||'other',note:body.note||'',items,subtotal,discount,shipping,protection:0,total,netTotal:total,paymentFee:0,voided:false,createdAt:now()};
     for(const[id,qty]of needed){const p=inv.find(p=>p._id===id)!;move(data,p,p.stock-qty,'order',order.orderRef);}a.orders.unshift(order);commit(data);return response({order});
    }
    if(method==='PATCH'){

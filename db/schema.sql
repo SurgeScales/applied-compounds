@@ -19,8 +19,40 @@ create table if not exists customers (
   id uuid primary key default gen_random_uuid(),
   email text not null unique,
   name text not null,
+  password_hash text,
+  email_verified boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+create table if not exists email_verification_tokens (
+  id uuid primary key default gen_random_uuid(),
+  customer_id uuid not null references customers(id) on delete cascade,
+  token_hash text not null,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists password_reset_tokens (
+  id uuid primary key default gen_random_uuid(),
+  customer_id uuid not null references customers(id) on delete cascade,
+  token_hash text not null,
+  expires_at timestamptz not null,
+  used_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+-- Short-lived email codes required to complete an admin sign-in (second factor).
+create table if not exists admin_login_codes (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  code_hash text not null,
+  expires_at timestamptz not null,
+  attempts integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+alter table customers add column if not exists password_hash text;
+alter table customers add column if not exists email_verified boolean not null default false;
 
 create table if not exists addresses (
   id uuid primary key default gen_random_uuid(),
@@ -103,3 +135,6 @@ create index if not exists orders_status_idx on orders(status);
 create index if not exists orders_created_at_idx on orders(created_at desc);
 create index if not exists inventory_movements_created_at_idx on inventory_movements(created_at desc);
 create index if not exists coa_documents_product_idx on coa_documents(product_id);
+create index if not exists email_verification_tokens_customer_idx on email_verification_tokens(customer_id);
+create index if not exists password_reset_tokens_customer_idx on password_reset_tokens(customer_id);
+create index if not exists admin_login_codes_email_idx on admin_login_codes(email);

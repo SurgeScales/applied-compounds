@@ -9,7 +9,9 @@ it on for real.
 
 - **Real, once configured below:** storefront checkout → order creation → inventory
   decrement → QuickBooks invoice with an ACH-payable link; `/admin/live-orders` and
-  `/admin/live-inventory`; `/admin/*` login.
+  `/admin/live-inventory`; `/admin/*` login (with an email security-code second factor once
+  Resend is also configured); customer accounts at `/login`, `/register`,
+  `/forgot-password` / `/reset-password`, and `/verify-email`; order-confirmation emails.
 - **Still local-demo (unchanged, lower priority — see client email's "Phase 2" list):**
   the original `/admin/orders`, `/admin/inventory`, `/admin/customers`, `/admin/catalog-pricing`,
   `/admin/coa`, `/admin/newsletter`, `/admin/affiliates`, `/admin/settings` screens. They keep
@@ -73,6 +75,36 @@ it fails *open* (no gate) so you're not locked out while iterating.
    reports the invoice balance hit zero — i.e. "confirmed payments automatically trigger
    fulfillment," per the client email.
 
+## 6. Turn on customer accounts
+
+Set `CUSTOMER_SESSION_SECRET` (any long random string, e.g. `openssl rand -hex 32`). With a
+database connected, `/register` and `/login` create real accounts (passwords hashed with
+scrypt, never stored in plain text). Until this is set, or if `DATABASE_URL` isn't configured,
+the account pages fall back to the local demo account automatically — nothing breaks either
+way.
+
+## 7. Turn on Resend (email verification, password resets, admin security codes, order emails)
+
+1. Create a free account at [resend.com](https://resend.com) (3,000 emails/month free).
+2. Verify a sending domain (Resend → Domains), or use their shared test domain while developing.
+3. Create an API key (Resend → API Keys) and set `RESEND_API_KEY`.
+4. Set `RESEND_FROM_EMAIL` to a verified address on that domain, e.g. `orders@yourdomain.com`.
+5. Set `SITE_URL` to your real site origin (e.g. `https://appliedcompounds.com`) — it's used to
+   build the links inside verification/reset emails. Defaults to `https://<brand domain>` if unset.
+
+Once both `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are set:
+- Registering sends a verification email; requesting `/forgot-password` sends a reset link.
+- **Admin login automatically gains a second factor**: after the correct email/password, a
+  6-digit code is emailed and must be entered before a session is issued (10-minute expiry, 5
+  attempts). If Resend isn't configured, admin login stays single-factor as before — it never
+  locks you out over a missing email setup.
+- Every order placed through the live checkout gets a confirmation email with its QuickBooks
+  payment link once available.
+
+If Resend isn't configured, all of the above degrade gracefully: registration/login still work,
+password-reset requests always return a generic success (without ever sending anything), and
+admin login just skips the code step.
+
 ## Known simplifications (next steps, not blockers)
 
 - Every invoice line bills against one QuickBooks item (#2 above) rather than a per-SKU item
@@ -87,5 +119,9 @@ it fails *open* (no gate) so you're not locked out while iterating.
   only `/admin/live-orders` and `/admin/live-inventory` are real. Wiring the originals to the
   same database is the natural next step once you've used the live ones for a while and are
   happy with the schema; ask for that as a follow-up rather than assuming it's done.
-- There's no customer-facing order-status email yet — QuickBooks emails the invoice itself, but
-  a "your order shipped" notification isn't built.
+- There's no "your order shipped" notification yet — order confirmation is sent at checkout, and
+  QuickBooks emails the invoice itself, but a later shipped/delivered email isn't built.
+- The storefront's own cart/checkout still has a local-only fallback (`lib/store.tsx`'s
+  `order()`) for when the database isn't configured at all — real accounts and real checkout are
+  independent of each other; a customer can have a real account and still complete a local-demo
+  checkout if the database briefly isn't reachable.
