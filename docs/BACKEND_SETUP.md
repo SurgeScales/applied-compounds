@@ -125,3 +125,15 @@ admin login just skips the code step.
   `order()`) for when the database isn't configured at all — real accounts and real checkout are
   independent of each other; a customer can have a real account and still complete a local-demo
   checkout if the database briefly isn't reachable.
+
+## Zelle payments
+
+Customers can choose **Zelle** at checkout instead of ACH. Zelle orders skip QuickBooks: they are saved with
+status `awaiting_payment`, and the confirmation page and email show the Zelle recipient, the exact amount, and the
+order number to put in the Zelle memo.
+
+1. Set the real Zelle email or U.S. mobile number in `config/brand.ts` (`zelle.recipient`), and the name customers
+   will see in their banking app (`zelle.recipientName`).
+2. Existing databases: re-run `npm run db:migrate`. It adds the `payment_method` column; it is safe to run again.
+3. When a Zelle payment arrives, find the order by the number in the memo in **Admin → Orders** and change its status
+   to **Paid**, then to **Shipped** once it goes out.

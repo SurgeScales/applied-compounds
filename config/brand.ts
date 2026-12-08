@@ -11,4 +11,9 @@ export const brand = {
   supportPhone: '(000) 000-0000',
   address: '1234 Example Street, Suite 100, City, ST 00000',
   hours: 'Monday–Friday, 9am–5pm ET',
+  // Zelle checkout. PLACEHOLDER: replace `recipient` with the real Zelle email or U.S. mobile number before launch.
+  zelle: {
+    recipient: 'payments@appliedcompounds.com',
+    recipientName: 'Applied Compounds',
+  },
 };

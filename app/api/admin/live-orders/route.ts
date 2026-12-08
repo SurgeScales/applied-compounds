@@ -15,7 +15,7 @@ export async function PATCH(request: NextRequest) {
   if (!isDatabaseConfigured()) return NextResponse.json({ error: 'Live ordering is not configured yet.' }, { status: 503 });
   const body = await request.json().catch(() => ({}));
   const orderNumber = String(body?.orderNumber ?? ''), status = String(body?.status ?? '');
-  if (!orderNumber || !['awaiting_invoice', 'invoiced', 'paid', 'fulfilled', 'cancelled'].includes(status)) {
+  if (!orderNumber || !['awaiting_invoice', 'invoiced', 'awaiting_payment', 'paid', 'fulfilled', 'cancelled'].includes(status)) {
     return NextResponse.json({ error: 'A valid order number and status are required.' }, { status: 400 });
   }
   try {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isDatabaseConfigured } from '@/lib/db';
 import { createOrder } from '@/lib/backend/orders';
+import { isPaymentMethod } from '@/lib/payment-methods';
 
 export async function POST(request: NextRequest) {
   if (!isDatabaseConfigured()) {
@@ -12,16 +13,18 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
   }
-  const { email, name, address, lines } = body ?? {};
+  const { email, name, address, lines, paymentMethod } = body ?? {};
   if (typeof email !== 'string' || !email.includes('@')) return NextResponse.json({ error: 'A valid email address is required.' }, { status: 400 });
   if (typeof name !== 'string' || !name.trim()) return NextResponse.json({ error: 'A name is required.' }, { status: 400 });
   if (!address || typeof address !== 'object') return NextResponse.json({ error: 'A shipping address is required.' }, { status: 400 });
+  if (paymentMethod !== undefined && !isPaymentMethod(paymentMethod)) return NextResponse.json({ error: 'Unsupported payment method.' }, { status: 400 });
   if (!Array.isArray(lines) || !lines.length) return NextResponse.json({ error: 'Your cart is empty.' }, { status: 400 });
 
   try {
     const order = await createOrder({
       email: email.trim().toLowerCase(),
       name: name.trim(),
+      paymentMethod: isPaymentMethod(paymentMethod) ? paymentMethod : 'ach',
       address: {
         name: String(address.name ?? name).trim(),
         line1: String(address.line1 ?? '').trim(),

@@ -1,15 +1,17 @@
 import { query, withTransaction } from '../db';
 import { createInvoiceForOrder, isQuickBooksConnected } from '../quickbooks';
 import { isResendConfigured, sendOrderConfirmationEmail } from '../email';
+import type { PaymentMethod } from '../payment-methods';
 
 export type OrderLineInput = { productId: string; size: string; quantity: number };
 export type AddressInput = { name: string; line1: string; city: string; region: string; postalCode: string; country: string };
-export type CreateOrderInput = { email: string; name: string; address: AddressInput; lines: OrderLineInput[] };
+export type CreateOrderInput = { email: string; name: string; address: AddressInput; lines: OrderLineInput[]; paymentMethod?: PaymentMethod };
 
 export type OrderRecord = {
   id: string;
   order_number: string;
   status: string;
+  payment_method: PaymentMethod;
   subtotal_cents: number;
   shipping_cents: number;
   total_cents: number;
@@ -31,12 +33,14 @@ function generateOrderNumber(): string {
 /**
  * Creates a real order: validates and decrements live inventory inside one transaction, then
  * (best-effort, outside the transaction) creates and emails a QuickBooks invoice for ACH payment.
+ * Zelle orders skip QuickBooks: they start as `awaiting_payment` and the confirmation email carries the Zelle instructions.
  * Throws with a customer-facing message on any validation failure (unknown item, insufficient stock).
  */
 export async function createOrder(input: CreateOrderInput): Promise<OrderRecord> {
   if (!input.lines.length) throw new Error('Your cart is empty.');
 
   const orderNumber = generateOrderNumber();
+  const paymentMethod: PaymentMethod = input.paymentMethod ?? 'ach';
 
   const { orderId, lineDetails, subtotalCents, shippingCents } = await withTransaction(async run => {
     const items: { product_id: string; variant_size: string; product_name: string; quantity: number; unit_price_cents: number }[] = [];
@@ -68,8 +72,8 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRecord>
     const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : FLAT_SHIPPING_CENTS;
     const total = subtotal + shipping;
     const [order] = await run<{ id: string }>(
-      `insert into orders (order_number, customer_id, address_id, subtotal_cents, shipping_cents, total_cents) values ($1,$2,$3,$4,$5,$6) returning id`,
-      [orderNumber, customer.id, address.id, subtotal, shipping, total],
+      `insert into orders (order_number, customer_id, address_id, subtotal_cents, shipping_cents, total_cents, payment_method, status) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
+      [orderNumber, customer.id, address.id, subtotal, shipping, total, paymentMethod, paymentMethod === 'zelle' ? 'awaiting_payment' : 'awaiting_invoice'],
     );
     for (const item of items) {
       await run('insert into order_items (order_id, product_id, variant_size, product_name, quantity, unit_price_cents) values ($1,$2,$3,$4,$5,$6)', [order.id, item.product_id, item.variant_size, item.product_name, item.quantity, item.unit_price_cents]);
@@ -77,7 +81,7 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRecord>
     return { orderId: order.id, lineDetails: items, subtotalCents: subtotal, shippingCents: shipping };
   });
 
-  if (await isQuickBooksConnected()) {
+  if (paymentMethod === 'ach' && await isQuickBooksConnected()) {
     try {
       const invoice = await createInvoiceForOrder({
         customerEmail: input.email,
@@ -99,7 +103,7 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRecord>
 
   if (isResendConfigured()) {
     try {
-      await sendOrderConfirmationEmail(input.email, { orderNumber, totalCents: created.total_cents, paymentLink: created.quickbooks_payment_link });
+      await sendOrderConfirmationEmail(input.email, { orderNumber, totalCents: created.total_cents, paymentLink: created.quickbooks_payment_link, paymentMethod });
     } catch (error) {
       // Order is already committed; this is best-effort and never blocks checkout.
       console.error('Failed to send order confirmation email for', orderNumber, error);
