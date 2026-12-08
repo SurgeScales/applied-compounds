@@ -346,15 +346,35 @@
 .contact-details svg{color:#5eb4a7;flex-shrink:0}
 @media(max-width:600px){.affiliate-stats{grid-template-columns:1fr}}
 
-/* Checkout payment method choice */
-.payment-methods{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.payment-methods legend{font-size:12px;color:#4a7d75;margin-bottom:9px;padding:0}
-.form .payment-option{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:13px!important;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)!important;transition:border-color .2s,background .2s}
-.form .payment-option:has(input:checked){border-color:var(--blue);background:#f4faf8}
-.form .payment-option input[type=radio]{width:17px;height:17px;min-height:0!important;flex-shrink:0;margin-top:2px;accent-color:#144d44}
-.payment-option>svg{color:#46a294;flex-shrink:0}
-.payment-option strong{display:block;font-size:14px;margin-bottom:4px}
-.payment-option small{display:block;font-size:12px;line-height:1.55;color:var(--muted)}
+/* Checkout payment method choice: matches the product size selector (deep green selection, cream tiles, copper index) */
+.pay-picker{border:0;padding:0;margin:4px 0 0;min-width:0}
+.pay-picker-legend{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;padding:0;margin-bottom:14px}
+.pay-picker-legend>span{font-family:var(--font-display),Arial,sans-serif;font-size:19px;color:var(--ink);letter-spacing:-.01em}
+.pay-picker-legend small{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.pay-picker-legend small svg{color:#46a294}
+.pay-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pay-picker-grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pay-picker-grid[data-count="1"]{grid-template-columns:1fr}
+.form .pay-card{position:relative;display:flex!important;flex-direction:column!important;align-items:stretch;gap:0!important;padding:16px 16px 18px;border:1px solid #eae3d6;border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)!important;font-size:inherit!important;transition:border-color .25s var(--ease-out),box-shadow .25s var(--ease-out),transform .25s var(--ease-out),background .25s var(--ease-out)}
+.form .pay-card:hover{border-color:#7fd0c5;transform:translateY(-1px)}
+.form .pay-card[data-selected]{border-color:#1b6a5f;background:linear-gradient(165deg,#ffffff 0%,#f3f8f6 100%);box-shadow:inset 0 0 0 1px #1b6a5f,0 14px 28px -18px rgba(20,77,68,.55)}
+.form .pay-card[data-selected]::after{content:'';position:absolute;left:16px;right:16px;top:-1px;height:2px;border-radius:0 0 2px 2px;background:var(--copper)}
+.pay-card-input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.form .pay-card:has(.pay-card-input:focus-visible){outline:2px solid #32c9b5;outline-offset:3px}
+.pay-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pay-card-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#f6f4ee;color:#1b6a5f;border:1px solid #ece6d9;transition:background .25s,color .25s,border-color .25s}
+.pay-card[data-selected] .pay-card-icon{background:#1b6a5f;color:#fff;border-color:#1b6a5f}
+.pay-card-dot{width:20px;height:20px;border-radius:50%;border:1.5px solid #d8d1c2;display:grid;place-items:center;color:transparent;background:#fff;transition:background .25s,border-color .25s,color .25s,transform .25s var(--ease-out)}
+.pay-card[data-selected] .pay-card-dot{background:#1b6a5f;border-color:#1b6a5f;color:#fff;transform:scale(1.05)}
+.pay-card-title{font-family:var(--font-display),Arial,sans-serif;font-size:16px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
+.pay-card-tag{margin-top:7px;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#46a294}
+.pay-card-detail{margin-top:9px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.pay-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:14px 16px;border:1px solid #e8e1d3;border-radius:10px;background:#f9f7f4;animation:pay-steps-in .35s var(--ease-out)}
+.pay-steps li{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:#2b635a}
+.pay-step-index{font-family:var(--font-display),Arial,sans-serif;font-size:12px;color:var(--copper);font-weight:600;flex-shrink:0;line-height:1.45}
+@keyframes pay-steps-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.form .pay-card,.pay-card-dot,.pay-steps{transition:none;animation:none}.form .pay-card:hover{transform:none}}
+@media(max-width:760px){.pay-picker-grid,.pay-picker-grid[data-count="2"]{grid-template-columns:1fr}.form .pay-card{display:grid!important;grid-template-columns:38px 1fr 20px;grid-template-areas:"icon title dot" "icon tag dot" "icon detail dot";column-gap:14px!important;padding:15px}.pay-card-top{display:contents}.pay-card-icon{grid-area:icon}.pay-card-dot{grid-area:dot;align-self:center}.pay-card-title{grid-area:title}.pay-card-tag{grid-area:tag;margin-top:5px}.pay-card-detail{grid-area:detail;margin-top:6px}.pay-steps{grid-template-columns:1fr;gap:9px}}
 /* Zelle payment instructions */
 .zelle-panel{max-width:650px;margin:30px auto 0;text-align:left}
 .zelle-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
