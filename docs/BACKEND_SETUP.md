@@ -126,14 +126,17 @@ admin login just skips the code step.
   independent of each other; a customer can have a real account and still complete a local-demo
   checkout if the database briefly isn't reachable.
 
-## Zelle payments
+## Zelle and Venmo payments
 
-Customers can choose **Zelle** at checkout instead of ACH. Zelle orders skip QuickBooks: they are saved with
-status `awaiting_payment`, and the confirmation page and email show the Zelle recipient, the exact amount, and the
-order number to put in the Zelle memo.
+Customers can choose **Zelle** or **Venmo** at checkout instead of ACH. These orders skip QuickBooks: they are saved
+with status `awaiting_payment`, and the confirmation page and email show where to send the money, the exact amount,
+and the order number to put in the Zelle memo or Venmo payment note.
 
-1. Set the real Zelle email or U.S. mobile number in `config/brand.ts` (`zelle.recipient`), and the name customers
-   will see in their banking app (`zelle.recipientName`).
+1. Set the real details in `config/brand.ts`: `zelle.recipient` (Zelle email or U.S. mobile number) and
+   `zelle.recipientName`, and `venmo.handle` (the Venmo @username) and `venmo.displayName`. The current values are
+   placeholders.
 2. Existing databases: re-run `npm run db:migrate`. It adds the `payment_method` column; it is safe to run again.
-3. When a Zelle payment arrives, find the order by the number in the memo in **Admin → Orders** and change its status
-   to **Paid**, then to **Shipped** once it goes out.
+3. Payment emails go out through Resend once `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are set (see the email section above). Until then customers
+   still see the payment details on the confirmation page.
+4. When a payment arrives, find the order by the number in the memo or note in **Admin → Orders** and change its
+   status to **Paid**, then to **Shipped** once it goes out.

@@ -16,4 +16,9 @@ export const brand = {
     recipient: 'payments@appliedcompounds.com',
     recipientName: 'Applied Compounds',
   },
+  // Venmo checkout. PLACEHOLDER: replace `handle` with the real Venmo @username before launch.
+  venmo: {
+    handle: '@AppliedCompounds',
+    displayName: 'Applied Compounds',
+  },
 };

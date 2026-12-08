@@ -4,6 +4,7 @@
  * See docs/BACKEND_SETUP.md for the full setup walkthrough.
  */
 import { brand } from '@/config/brand';
+import { isPeerPayment, peerPaymentDetails, type PaymentMethod } from './payment-methods';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
 
@@ -67,24 +68,24 @@ export async function sendAdminLoginCode(to: string, code: string): Promise<void
   });
 }
 
-export async function sendOrderConfirmationEmail(to: string, params: { orderNumber: string; totalCents: number; paymentLink: string | null; paymentMethod?: 'ach' | 'zelle' }): Promise<void> {
+export async function sendOrderConfirmationEmail(to: string, params: { orderNumber: string; totalCents: number; paymentLink: string | null; paymentMethod?: PaymentMethod }): Promise<void> {
   const total = (params.totalCents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-  const zelle = params.paymentMethod === 'zelle';
-  const payment = zelle
-    ? `<p><strong>To complete your order, send your payment by Zelle:</strong></p>
+  const peer = isPeerPayment(params.paymentMethod) ? peerPaymentDetails(params.paymentMethod) : null;
+  const row = (label: string, value: string) => `<tr><td style="padding:6px 16px 6px 0;color:#555">${escapeHtml(label)}</td><td style="padding:6px 0"><strong>${escapeHtml(value)}</strong></td></tr>`;
+  const payment = peer
+    ? `<p><strong>To complete your order, send your payment by ${peer.name}:</strong></p>
       <table style="border-collapse:collapse;margin:12px 0;font-size:15px">
-        <tr><td style="padding:6px 16px 6px 0;color:#555">Send to</td><td style="padding:6px 0"><strong>${escapeHtml(brand.zelle.recipient)}</strong></td></tr>
-        <tr><td style="padding:6px 16px 6px 0;color:#555">Recipient name</td><td style="padding:6px 0"><strong>${escapeHtml(brand.zelle.recipientName)}</strong></td></tr>
-        <tr><td style="padding:6px 16px 6px 0;color:#555">Amount</td><td style="padding:6px 0"><strong>${total}</strong></td></tr>
-        <tr><td style="padding:6px 16px 6px 0;color:#555">Memo / note</td><td style="padding:6px 0"><strong>${params.orderNumber}</strong></td></tr>
+        ${peer.recipient.map(([label, value]) => row(label, value)).join('')}
+        ${row('Amount', total)}
+        ${row(peer.noteLabel, params.orderNumber)}
       </table>
-      <p>Please include your order number <strong>${params.orderNumber}</strong> in the Zelle memo so we can match your payment. We'll confirm by email once it arrives (usually within an hour during business hours), and your order ships after payment clears.</p>`
+      <p>Please include your order number <strong>${params.orderNumber}</strong> in the ${escapeHtml(peer.noteWhere)} so we can match your payment. We'll confirm by email once it arrives (usually within an hour during business hours), and your order ships after payment clears.</p>`
     : params.paymentLink
       ? `<p>Your invoice with secure ACH payment instructions is ready:</p><p><a href="${params.paymentLink}" style="display:inline-block;background:#1a1a1a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">View invoice & pay</a></p>`
       : `<p>Your invoice is being prepared and will follow separately.</p>`;
   await sendEmail({
     to,
-    subject: zelle ? `Order ${params.orderNumber} — Zelle payment instructions` : `Order confirmed — ${params.orderNumber}`,
+    subject: peer ? `Order ${params.orderNumber} — ${peer.name} payment instructions` : `Order confirmed — ${params.orderNumber}`,
     html: layout('Thanks for your order', `
       <p>We've received order <strong>${params.orderNumber}</strong> for ${total}.</p>
       ${payment}

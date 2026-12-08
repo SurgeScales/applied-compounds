@@ -1,7 +1,7 @@
 import { query, withTransaction } from '../db';
 import { createInvoiceForOrder, isQuickBooksConnected } from '../quickbooks';
 import { isResendConfigured, sendOrderConfirmationEmail } from '../email';
-import type { PaymentMethod } from '../payment-methods';
+import { isPeerPayment, type PaymentMethod } from '../payment-methods';
 
 export type OrderLineInput = { productId: string; size: string; quantity: number };
 export type AddressInput = { name: string; line1: string; city: string; region: string; postalCode: string; country: string };
@@ -33,7 +33,7 @@ function generateOrderNumber(): string {
 /**
  * Creates a real order: validates and decrements live inventory inside one transaction, then
  * (best-effort, outside the transaction) creates and emails a QuickBooks invoice for ACH payment.
- * Zelle orders skip QuickBooks: they start as `awaiting_payment` and the confirmation email carries the Zelle instructions.
+ * Zelle and Venmo orders skip QuickBooks: they start as `awaiting_payment` and the confirmation email carries the payment instructions.
  * Throws with a customer-facing message on any validation failure (unknown item, insufficient stock).
  */
 export async function createOrder(input: CreateOrderInput): Promise<OrderRecord> {
@@ -73,7 +73,7 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRecord>
     const total = subtotal + shipping;
     const [order] = await run<{ id: string }>(
       `insert into orders (order_number, customer_id, address_id, subtotal_cents, shipping_cents, total_cents, payment_method, status) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
-      [orderNumber, customer.id, address.id, subtotal, shipping, total, paymentMethod, paymentMethod === 'zelle' ? 'awaiting_payment' : 'awaiting_invoice'],
+      [orderNumber, customer.id, address.id, subtotal, shipping, total, paymentMethod, isPeerPayment(paymentMethod) ? 'awaiting_payment' : 'awaiting_invoice'],
     );
     for (const item of items) {
       await run('insert into order_items (order_id, product_id, variant_size, product_name, quantity, unit_price_cents) values ($1,$2,$3,$4,$5,$6)', [order.id, item.product_id, item.variant_size, item.product_name, item.quantity, item.unit_price_cents]);
