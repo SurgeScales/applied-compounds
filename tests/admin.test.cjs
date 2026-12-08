@@ -35,10 +35,10 @@ test('invalid or colliding product URLs are rejected without partial edits',asyn
  for(const slug of ['PG RT','../login','bad--slug','pg-trz','tirzepatide-reference-material','x'.repeat(97),''])assert.equal((await t.call('catalog-details','PATCH',{id,name:'Changed',urlSlug:slug})).ok,false);
  assert.equal((await t.call('catalog-details','PATCH',{id,name:'',urlSlug:'valid-url'})).ok,false);assert.equal((await t.call('catalog-details','PATCH',{id:'missing',name:'Valid name',urlSlug:'valid-url'})).ok,false);assert.equal(JSON.stringify(t.raw()),before);
  t.context.localStorage.setItem=()=>{throw new Error('Storage is full.');};assert.equal((await t.call('catalog-details','PATCH',{id,name:'Valid name',urlSlug:'valid-url'})).ok,false);
- const cat=t.load(path.join(t.root,'lib/catalog.ts'));assert.equal(cat.getProduct(id).name,'AC-RT');assert.equal(cat.getProduct(id).slug,'ac-rt');
+ const cat=t.load(path.join(t.root,'lib/catalog.ts'));assert.equal(cat.getProduct(id).name,'Retatrutide');assert.equal(cat.getProduct(id).slug,'retatrutide');
 });
 test('featured order and resetting local product names retain the published catalog',async()=>{
  const t=setup();await t.call('catalog-details','PATCH',{id:'retatrutide-reference-material',name:'Temporary',urlSlug:'temporary'});
  const cat=t.load(path.join(t.root,'lib/catalog.ts')),settings=t.load(path.join(t.root,'lib/demo-settings.ts'));settings.applyDemoSettings({});
- assert.deepEqual(Array.from(cat.featured,p=>p.name),['GHK-Cu','AC-RT','AC-TRZ','BPC-157','Semaglutide','TB-500']);assert.equal(cat.findProductBySlug('temporary'),undefined);assert.equal(cat.findProductBySlug('pg-rt').name,'AC-RT');assert.ok(cat.routes.includes('products/pg-rt'));assert.ok(cat.routes.includes('products/pg-trz'));assert.equal(settings.slugFromName(' PG R / T '),'pg-r-t');
+ assert.deepEqual(Array.from(cat.featured,p=>p.name),['GHK-Cu','Retatrutide','Tirzepatide','BPC-157','Semaglutide','TB-500']);assert.equal(cat.findProductBySlug('temporary'),undefined);assert.equal(cat.findProductBySlug('pg-rt').name,'Retatrutide');assert.ok(cat.routes.includes('products/pg-rt'));assert.ok(cat.routes.includes('products/pg-trz'));assert.equal(settings.slugFromName(' PG R / T '),'pg-r-t');
 });

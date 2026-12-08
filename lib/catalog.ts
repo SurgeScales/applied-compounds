@@ -2,7 +2,7 @@ import seed from './catalog-seed.json';
 import published from '@/config/catalog-overrides.json';
 export type Variant = { size: string; price: number; stock: number };
 export type Product = { id: string; slug?:string; aliases?:string[]; name: string; category: string; description: string; researchFocus?: string; variants: Variant[]; image: string; imageSize: string | null; eligible: boolean; code: string; addon?: boolean };
-export const products: Product[] = seed.map(p => ({...p, name: p.name === 'GIP-SM' ? 'Semaglutide' : p.name}));
+export const products: Product[] = seed.map(p => ({...p}));
 const ghk = products.find(p => p.id.startsWith('ghk-cu'))!;
 ghk.image = '/images/ghk-cu.webp'; ghk.imageSize = '50mg';
 if (!ghk.variants.some(v=>v.size === '50mg')) ghk.variants.unshift({size:'50mg',price:3999,stock:20});
