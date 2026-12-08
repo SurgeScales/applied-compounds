@@ -5,6 +5,7 @@
  */
 import { brand } from '@/config/brand';
 import { isPeerPayment, peerPaymentDetails, type PaymentMethod } from './payment-methods';
+import type { PaymentSettings } from './payment-settings';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
 
@@ -68,9 +69,9 @@ export async function sendAdminLoginCode(to: string, code: string): Promise<void
   });
 }
 
-export async function sendOrderConfirmationEmail(to: string, params: { orderNumber: string; totalCents: number; paymentLink: string | null; paymentMethod?: PaymentMethod }): Promise<void> {
+export async function sendOrderConfirmationEmail(to: string, params: { orderNumber: string; totalCents: number; paymentLink: string | null; paymentMethod?: PaymentMethod; paymentSettings?: PaymentSettings }): Promise<void> {
   const total = (params.totalCents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-  const peer = isPeerPayment(params.paymentMethod) ? peerPaymentDetails(params.paymentMethod) : null;
+  const peer = isPeerPayment(params.paymentMethod) ? peerPaymentDetails(params.paymentMethod, params.paymentSettings) : null;
   const row = (label: string, value: string) => `<tr><td style="padding:6px 16px 6px 0;color:#555">${escapeHtml(label)}</td><td style="padding:6px 0"><strong>${escapeHtml(value)}</strong></td></tr>`;
   const payment = peer
     ? `<p><strong>To complete your order, send your payment by ${peer.name}:</strong></p>

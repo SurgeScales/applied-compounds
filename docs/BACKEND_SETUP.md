@@ -132,10 +132,13 @@ Customers can choose **Zelle** or **Venmo** at checkout instead of ACH. These or
 with status `awaiting_payment`, and the confirmation page and email show where to send the money, the exact amount,
 and the order number to put in the Zelle memo or Venmo payment note.
 
-1. Set the real details in `config/brand.ts`: `zelle.recipient` (Zelle email or U.S. mobile number) and
-   `zelle.recipientName`, and `venmo.handle` (the Venmo @username) and `venmo.displayName`. The current values are
-   placeholders.
-2. Existing databases: re-run `npm run db:migrate`. It adds the `payment_method` column; it is safe to run again.
+1. Set the real details in **Admin → Settings → Zelle & Venmo**: the Zelle email or U.S. mobile number, the Venmo
+   @username, and the names customers will see. You can also turn either method off there. Once the database is
+   connected, saving there updates checkout for every customer (stored in the `site_settings` table). Before that,
+   it only saves a preview in your own browser.
+   `config/brand.ts` holds the fallback defaults customers see until something is saved; they are placeholders.
+2. Existing databases: re-run `npm run db:migrate`. It adds the `payment_method` column and the `site_settings`
+   table; it is safe to run again.
 3. Payment emails go out through Resend once `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are set (see the email section above). Until then customers
    still see the payment details on the confirmation page.
 4. When a payment arrives, find the order by the number in the memo or note in **Admin → Orders** and change its

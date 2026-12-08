@@ -4,6 +4,7 @@ import { applyDemoSettings } from './demo-settings';
 import type { CoaSummary } from './coa-types';
 import { brand } from '@/config/brand';
 import type { PaymentMethod } from './payment-methods';
+import type { PaymentSettings } from './payment-settings';
 import { getProduct } from './catalog';
 import { Line, StockOverrides, keyOf, normalizeCart, pricing, stockKey, stockOf, variantOf } from './commerce';
 export type Profile = { name:string; email:string };
@@ -13,7 +14,7 @@ export type Request = { id:string; kind:string; subject:string; email:string; da
 export type AdminPromo = { id?:string; code:string; active:boolean; discountPercent:number; showInAnnouncementBar?:boolean; redemptionCount?:number; label?:string; createdAt?:string };
 export type AffiliateOrder = { id:string; orderId:string; affiliateId:string; commissionAmountCents:number; status:string; createdAt:string };
 export type LiveOrder = { orderNumber:string; status:string; paymentLink:string|null; total?:number };
-type Data = { admin?:{productDetails?:Record<string,import('./catalog').ProductDetails>;prices?:Record<string,number>;promos?:AdminPromo[];coas?:CoaSummary[];affiliates?:Record<string,any>[];affiliateOrders?:AffiliateOrder[]}; cart:Line[]; saved:string[]; user:Profile|null; address:Address|null; orders:Order[]; requests:Request[]; stock:StockOverrides; subscribed:boolean; affiliate:boolean; affiliateOrg?:string; liveOrder?:LiveOrder|null };
+type Data = { admin?:{paymentSettings?:PaymentSettings;productDetails?:Record<string,import('./catalog').ProductDetails>;prices?:Record<string,number>;promos?:AdminPromo[];coas?:CoaSummary[];affiliates?:Record<string,any>[];affiliateOrders?:AffiliateOrder[]}; cart:Line[]; saved:string[]; user:Profile|null; address:Address|null; orders:Order[]; requests:Request[]; stock:StockOverrides; subscribed:boolean; affiliate:boolean; affiliateOrg?:string; liveOrder?:LiveOrder|null };
 const empty:Data={cart:[],saved:[],user:null,address:null,orders:[],requests:[],stock:{},subscribed:false,affiliate:false,liveOrder:null};
 type Context = { data:Data; ready:boolean; storageWarning:boolean; cartOpen:boolean; setCartOpen:(v:boolean)=>void; toast:string; notify:(s:string)=>void; patch:(d:Partial<Data>)=>void; add:(lines:Line[],open?:boolean)=>void; quantity:(line:Line,qty:number)=>void; toggleSaved:(id:string)=>void; setStock:(id:string,size:string,stock:number)=>void; order:(profile:Profile,address:Address,paymentMethod?:PaymentMethod)=>string|null; request:(kind:string,subject:string,email:string)=>void; reset:()=>void };
 const Store=createContext<Context|null>(null);

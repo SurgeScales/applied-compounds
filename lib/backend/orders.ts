@@ -1,7 +1,8 @@
 import { query, withTransaction } from '../db';
 import { createInvoiceForOrder, isQuickBooksConnected } from '../quickbooks';
 import { isResendConfigured, sendOrderConfirmationEmail } from '../email';
-import { isPeerPayment, type PaymentMethod } from '../payment-methods';
+import { isMethodEnabled, isPeerPayment, type PaymentMethod } from '../payment-methods';
+import { getPaymentSettings } from './payment-settings';
 
 export type OrderLineInput = { productId: string; size: string; quantity: number };
 export type AddressInput = { name: string; line1: string; city: string; region: string; postalCode: string; country: string };
@@ -41,6 +42,8 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRecord>
 
   const orderNumber = generateOrderNumber();
   const paymentMethod: PaymentMethod = input.paymentMethod ?? 'ach';
+  const { settings: paymentSettings } = await getPaymentSettings();
+  if (!isMethodEnabled(paymentMethod, paymentSettings)) throw new Error('That payment method is not available right now. Please choose another.');
 
   const { orderId, lineDetails, subtotalCents, shippingCents } = await withTransaction(async run => {
     const items: { product_id: string; variant_size: string; product_name: string; quantity: number; unit_price_cents: number }[] = [];
@@ -103,7 +106,7 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderRecord>
 
   if (isResendConfigured()) {
     try {
-      await sendOrderConfirmationEmail(input.email, { orderNumber, totalCents: created.total_cents, paymentLink: created.quickbooks_payment_link, paymentMethod });
+      await sendOrderConfirmationEmail(input.email, { orderNumber, totalCents: created.total_cents, paymentLink: created.quickbooks_payment_link, paymentMethod, paymentSettings });
     } catch (error) {
       // Order is already committed; this is best-effort and never blocks checkout.
       console.error('Failed to send order confirmation email for', orderNumber, error);

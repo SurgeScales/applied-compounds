@@ -141,3 +141,10 @@ create index if not exists coa_documents_product_idx on coa_documents(product_id
 create index if not exists email_verification_tokens_customer_idx on email_verification_tokens(customer_id);
 create index if not exists password_reset_tokens_customer_idx on password_reset_tokens(customer_id);
 create index if not exists admin_login_codes_email_idx on admin_login_codes(email);
+
+-- Small admin-editable site settings (e.g. key 'payment_methods' holds the Zelle and Venmo details customers pay to).
+create table if not exists site_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
