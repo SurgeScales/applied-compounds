@@ -53,7 +53,7 @@ Do not combine this project with a production storefront's database configuratio
 
 ## Product names and URLs
 
-GHK-Cu, **PG-RT** (the original Retatrutide product), and **PG-TRZ** (the original Tirzepatide product) are featured first. Every compound has the subtitle **Reference Material**. The new URLs `/products/pg-rt/` and `/products/pg-trz/` are included in the exported website. Original URLs continue to work.
+GHK-Cu, **Retatrutide**, and **Tirzepatide** are featured first. Every compound has the subtitle **Reference Material**. Their URLs are `/products/retatrutide/` and `/products/tirzepatide/`; the earlier URLs (`/products/ac-rt/`, `/products/pg-rt/`, `/products/ac-trz/`, `/products/pg-trz/` and the original product IDs) continue to work.
 
 In **Admin → Catalog & Pricing**, edit the product name and website URL, then choose **Save name & URL**. The URL automatically follows the name unless you edit it manually or turn off that option. Changes update the local storefront, page heading, browser title, and product links while preserving internal product IDs, stock, saved selections, prices, historical orders and COA links. Invalid or duplicate URLs, including another product’s earlier URLs, are rejected. Printed text in product photos is separate from the editable display name.
 

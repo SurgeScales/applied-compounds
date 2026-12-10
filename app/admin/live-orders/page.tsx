@@ -4,10 +4,10 @@ import { AdminShell } from '@/components/admin/AdminShell';
 import { ExternalLink } from 'lucide-react';
 
 type OrderItem = { product_id: string; variant_size: string; product_name: string; quantity: number; unit_price_cents: number };
-type Order = { order_number: string; status: string; customer_email: string; customer_name: string; subtotal_cents: number; shipping_cents: number; total_cents: number; quickbooks_payment_link: string | null; created_at: string; items: OrderItem[] };
+type Order = { order_number: string; status: string; customer_email: string; customer_name: string; subtotal_cents: number; shipping_cents: number; total_cents: number; quickbooks_payment_link: string | null; payment_method?: 'ach' | 'zelle' | 'venmo'; created_at: string; items: OrderItem[] };
 
-const STATUSES = ['awaiting_invoice', 'invoiced', 'paid', 'fulfilled', 'cancelled'] as const;
-const STATUS_LABELS: Record<string, string> = { awaiting_invoice: 'Awaiting invoice', invoiced: 'Invoice sent', paid: 'Paid', fulfilled: 'Shipped', cancelled: 'Cancelled' };
+const STATUSES = ['awaiting_invoice', 'invoiced', 'awaiting_payment', 'paid', 'fulfilled', 'cancelled'] as const;
+const STATUS_LABELS: Record<string, string> = { awaiting_invoice: 'Awaiting invoice', invoiced: 'Invoice sent', awaiting_payment: 'Awaiting Zelle/Venmo payment', paid: 'Paid', fulfilled: 'Shipped', cancelled: 'Cancelled' };
 const money = (cents: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
 
 export default function LiveOrdersPage() {
@@ -40,6 +40,7 @@ export default function LiveOrdersPage() {
                   <strong>{order.order_number}</strong>
                   <div className="muted">{order.customer_name} · {order.customer_email}</div>
                   <div className="muted">{new Date(order.created_at).toLocaleString()}</div>
+                  <div className="muted">Payment: {order.payment_method === 'zelle' ? 'Zelle (match the order number in the memo)' : order.payment_method === 'venmo' ? 'Venmo (match the order number in the payment note)' : 'ACH bank transfer'}</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <strong>{money(order.total_cents)}</strong>

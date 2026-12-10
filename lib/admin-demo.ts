@@ -7,6 +7,7 @@ import {products,baseProductDetails,publishedCatalog,featuredRank,Product} from 
 import {stockKey,stockOf,normalizeCart} from './commerce';
 import {basePrices,applyDemoSettings,slugFromName} from './demo-settings';
 import {ALL_PERMISSIONS} from './admin-types';
+import {normalizePaymentSettings,validatePaymentSettings} from './payment-settings';
 type Row=Record<string,any>; // Legacy screen DTO boundary, validated on every mutation below.
 const OWNER='owner@example.invalid';
 const now=()=>new Date().toISOString();
@@ -64,6 +65,12 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
   if(route==='integrations/status')return response({openai:{configured:false},paymentGateway:{configured:false},shipping:{configured:false},email:{configured:false}});
   if(route==='payment/test-connection')return response({config:{configured:false,missing:['Applied Compounds backend'],apiHost:null,siteUrl:'',callbackUrl:''},connection:null,embeddedEndpoint:null,error:'Not connected. This local demo does not make payment requests.'});
   if(route==='orders/sync-fulfillment'||route==='orders/refresh-shipment')return response({error:'Shipping is not connected. No shipment or customer message was created.'},503);
+  if(route==='payment-settings'){
+   if(method==='GET')return response({configured:false,settings:normalizePaymentSettings(a.paymentSettings)});
+   if(method!=='PUT')fail('Unsupported payment settings operation.');
+   const settings=normalizePaymentSettings(body.settings);const problem=validatePaymentSettings(settings);if(problem)fail(problem);
+   a.paymentSettings=settings;commit(data);return response({configured:false,settings});
+  }
   if(route==='inventory/sync-supplier-prices')return response({error:'Supplier pricing is not connected. Edit costs in inventory; no supplier list was carried over.'},503);
   if(route==='inventory'){
    if(method==='GET')return response({products:inventory(data)});

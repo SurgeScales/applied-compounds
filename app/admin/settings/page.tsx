@@ -3,6 +3,7 @@ import { adminDemoRequest } from "@/lib/admin-demo";
 
 import { useState, useEffect } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { PaymentMethodsSettings } from "@/components/admin/PaymentMethodsSettings";
 import { Plus, X, Check, Shield, User, CreditCard, Loader2, CheckCircle2, AlertTriangle } from "lucide-react";
 import type { AdminPermission } from "@/lib/admin-types";
 import { ALL_PERMISSIONS } from "@/lib/admin-types";
@@ -195,6 +196,8 @@ export default function SettingsPage() {
           )}
         </div>
       </div>
+
+      <PaymentMethodsSettings cardClass={cardClass} />
 
       {/* Section: Payment gateway */}
       <div className="mb-8">

@@ -35,7 +35,7 @@ export function Home() {
   return <div className="editorial-home">
     <section className="hero2">
       <div className="hero2-card">
-        <img src="/images/priority-collection.webp" srcSet="/images/priority-collection-small.webp 800w, /images/priority-collection.webp 1600w" sizes="100vw" width="1600" height="1600" alt="GHK-Cu, AC-RT and AC-TRZ Applied Compounds Reference Materials with cobalt caps and matte white packaging" fetchPriority="high"/>
+        <img src="/images/priority-collection.webp" srcSet="/images/priority-collection-small.webp 800w, /images/priority-collection.webp 1600w" sizes="100vw" width="1600" height="1600" alt="GHK-Cu, Retatrutide and Tirzepatide Applied Compounds Reference Materials with cobalt caps and matte white packaging" fetchPriority="high"/>
         <div className="hero2-copy">
           <p className="eyebrow"><span className="ed-index">01 /</span> THE APPLIED COMPOUNDS RESEARCH COLLECTION</p>
           <h1>Built for<br/><em>research.</em></h1>
