@@ -1,5 +1,6 @@
 import seed from './catalog-seed.json';
 import published from '@/config/catalog-overrides.json';
+import { pairings } from './pairings';
 export type Variant = { size: string; price: number; stock: number };
 export type Product = { id: string; slug?:string; aliases?:string[]; name: string; category: string; description: string; researchFocus?: string; variants: Variant[]; image: string; imageSize: string | null; eligible: boolean; code: string; addon?: boolean };
 export const products: Product[] = seed.map(p => ({...p}));
@@ -43,9 +44,24 @@ export const findProductBySlug=(slug:string)=>products.find(p=>p.slug===slug||p.
 export const productPath=(p:Product)=>'/products/'+(p.slug||p.id);
 export const firstAvailable = (p:Product) => p.variants.find(v=>v.stock>0) ?? p.variants[0];
 export const formatMoney = (cents:number) => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
-export const bundles = [
+const curatedBundles = [
   {id:'reference-duo',name:'The reference duo',description:'GHK-Cu and BPC-157 + TB-500, together in one collection.',items:[{id:ghk.id,size:'50mg'},{id:blend.id,size:'5/5mg'}]},
   {id:'discovery-set',name:'The discovery set',description:'MOTS-C and Tesamorelin + Ipamorelin, selected in one step.',items:[{id:mots.id,size:'10mg'},{id:'tesamorelin-ipamorelin',size:'6/2mg'}]},
   {id:'laboratory-trio',name:'The laboratory trio',description:'Three reference materials for your collection.',items:[{id:ghk.id,size:'50mg'},{id:mots.id,size:'10mg'},{id:blend.id,size:'5/5mg'}]},
 ];
+const slugify=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const pairKey=(a:string,b:string)=>[a,b].sort().join('|');
+const curatedPairs=new Set(curatedBundles.filter(b=>b.items.length===2).map(b=>pairKey(b.items[0].id,b.items[1].id)));
+/** One bundle per commonly-paired compound relationship in `pairings`, skipping any pair a curated collection above already covers. */
+const seenPairs=new Set<string>();
+const pairedBundles=Object.entries(pairings).flatMap(([id,pair])=>{
+  const key=pairKey(id,pair.with);
+  if(seenPairs.has(key)||curatedPairs.has(key))return [];
+  seenPairs.add(key);
+  const a=products.find(p=>p.id===id),b=products.find(p=>p.id===pair.with);
+  if(!a||!b)return [];
+  const joiner=a.name.includes('+')||b.name.includes('+')?' and ':' + ';
+  return [{id:slugify(a.name)+'-'+slugify(b.name),name:`${a.name}${joiner}${b.name}`,description:`${a.name} and ${b.name}. ${pair.note}`,items:[{id:a.id,size:firstAvailable(a).size},{id:b.id,size:firstAvailable(b).size}]}];
+});
+export const bundles = [...curatedBundles,...pairedBundles];
 export const routes = [...new Set(['products','shop','bundles','documentation','research','quality','shipping-payment','faq','about','contact','cart','checkout','order-confirmation','login','register','forgot-password','reset-password','verify-email','account','account/orders','account/addresses','account/certificates','account/settings','account/affiliate','affiliate-program','newsletter/unsubscribe','newsletter/resubscribe','legal/privacy','legal/terms','legal/returns','legal/shipping','legal/disclaimer','legal/research-use','studio',...products.flatMap(p=>[p.id,p.slug!,...(p.aliases??[])].map(slug=>'products/'+slug)),...bundles.map(b=>'bundles/'+b.id)])];
