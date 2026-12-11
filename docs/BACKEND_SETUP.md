@@ -71,9 +71,10 @@ it fails *open* (no gate) so you're not locked out while iterating.
    screen; approving it stores the connection in `quickbooks_connection`.
 6. Back in the Intuit developer dashboard, add a webhook for the **Invoice** entity pointing at
    `https://yourdomain.com/api/quickbooks/webhook`, and copy its **Verifier Token** into
-   `QB_WEBHOOK_VERIFIER_TOKEN`. This is what marks an order `paid` automatically once QuickBooks
-   reports the invoice balance hit zero — i.e. "confirmed payments automatically trigger
-   fulfillment," per the client email.
+   `QB_WEBHOOK_VERIFIER_TOKEN`. This marks an order `paid` automatically once QuickBooks reports
+   the invoice balance hit zero, so it shows up in `/admin/live-orders` as already confirmed —
+   but fulfillment still waits on the admin clicking **Approve** (see "Approving orders" below),
+   the same as every other payment method.
 
 ## 6. Turn on customer accounts
 
@@ -141,5 +142,16 @@ and the order number to put in the Zelle memo or Venmo payment note.
    table; it is safe to run again.
 3. Payment emails go out through Resend once `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are set (see the email section above). Until then customers
    still see the payment details on the confirmation page.
-4. When a payment arrives, find the order by the number in the memo or note in **Admin → Orders** and change its
-   status to **Paid**, then to **Shipped** once it goes out.
+4. When a payment arrives, find the order by the number in the memo or note in **Admin → Orders** — see "Approving
+   orders" below.
+
+## Approving orders
+
+Every order, whatever the payment method, shows up in **Admin → Orders** and waits on one action: click **Approve**
+once you've personally confirmed the payment is actually in hand — your bank app for Zelle or Venmo, or the
+QuickBooks invoice (orders paid through QuickBooks are already labeled "Paid (confirmed by QuickBooks)" so you know
+before you click). There's no separate "mark as paid" step; Approve means both at once. An order that hasn't been
+approved yet can still be cancelled.
+
+Approving is the hand-off point to ShipStation — `lib/shipstation.ts` is where that call will go once ShipStation is
+connected; for now it's a deliberate no-op, so approved orders just wait for you to mark them **Shipped** by hand.

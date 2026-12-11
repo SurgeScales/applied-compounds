@@ -3,6 +3,7 @@ import { createInvoiceForOrder, isQuickBooksConnected } from '../quickbooks';
 import { isResendConfigured, sendOrderConfirmationEmail } from '../email';
 import { isMethodEnabled, isPeerPayment, type PaymentMethod } from '../payment-methods';
 import { getPaymentSettings } from './payment-settings';
+import { isShipStationConnected, sendOrderToShipStation } from '../shipstation';
 
 export type OrderLineInput = { productId: string; size: string; quantity: number };
 export type AddressInput = { name: string; line1: string; city: string; region: string; postalCode: string; country: string };
@@ -138,6 +139,16 @@ export async function listOrders(limit = 100): Promise<OrderRecord[]> {
 export async function setOrderStatus(orderNumber: string, status: string): Promise<void> {
   const updated = await query('update orders set status=$1, updated_at=now() where order_number=$2 returning id', [status, orderNumber]);
   if (!updated.length) throw new Error('Order not found.');
+}
+
+/**
+ * The one action an admin takes on an order, regardless of payment method: they've checked for
+ * themselves that the payment actually arrived (bank statement, Zelle/Venmo app, or QuickBooks
+ * invoice) and approve it for fulfillment. This is the hand-off point to ShipStation.
+ */
+export async function approveOrder(orderNumber: string): Promise<void> {
+  await setOrderStatus(orderNumber, 'approved');
+  if (await isShipStationConnected()) await sendOrderToShipStation(orderNumber);
 }
 
 export async function markOrderPaidByInvoiceId(invoiceId: string): Promise<void> {
