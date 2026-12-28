@@ -4,7 +4,7 @@ import { useLayoutEffect,useRef,useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Package, Search, ShieldCheck, UserRound } from 'lucide-react';
-import { catalog, featured } from '@/lib/catalog';
+import { catalog, featured, visibleBundles } from '@/lib/catalog';
 import { ButtonLink, Mark } from './Shared';
 import { ProductCard } from './Catalog';
 import { BundleGrid, FAQ } from './Pages';
@@ -60,7 +60,7 @@ export function Home() {
     <section className="container ed-shop" id="explore-materials">
       <div className="ed-section-heading"><div><p className="eyebrow">{isFeatured ? '03 / FEATURED RESEARCH MATERIALS' : '03 / THE MATERIAL INDEX'}</p><h2>{isFeatured ? 'Featured research materials.' : 'Explore our catalog.'}</h2></div><p>{isFeatured ? <>Our top {featured.length} featured research materials.<br/>Chosen by researchers, again and again.</> : <>{catalog.length} reference materials.<br/>Find the compound. Choose the size.</>}</p></div>
       <div className="ed-shop-tools">
-        <div className="ed-category-tabs" ref={tabsRef} role="group" aria-label="Explore material categories">{categories.map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}<span className="tab-indicator" aria-hidden="true" style={{transform:`translateX(${indicator.left}px)`,width:indicator.width}}/></div>
+        <div className="ed-category-tabs" ref={tabsRef} role="group" aria-label="Explore material categories">{categories.filter(c => c === 'Featured research materials' || catalog.some(p => p.category === c)).map(c => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}<span className="tab-indicator" aria-hidden="true" style={{transform:`translateX(${indicator.left}px)`,width:indicator.width}}/></div>
         <form className="ed-finder" onSubmit={e => {e.preventDefault();router.push('/products?q=' + encodeURIComponent(query.trim()));}}>
           <Search size={18}/><label htmlFor="home-compound-search" className="sr-only">Find a compound</label><input id="home-compound-search" placeholder="Find a compound…" value={query} onChange={e => setQuery(e.target.value)}/><button aria-label="Search the material index"><ArrowRight size={19}/></button>
         </form>
@@ -100,7 +100,7 @@ export function Home() {
 
     <SectionBreak/>
 
-    <Reveal><section className="container ed-collections"><BundleGrid limit={2}/></section></Reveal>
+    {visibleBundles().length>0&&<Reveal><section className="container ed-collections"><BundleGrid limit={2}/></section></Reveal>}
     <Reveal><FAQ/></Reveal>
   </div>;
 }

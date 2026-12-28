@@ -488,6 +488,11 @@
         "size": "500mg",
         "price": 7499,
         "stock": 18
+      },
+      {
+        "size": "1000mg",
+        "price": 12999,
+        "stock": 18
       }
     ],
     "image": "/images/reference-vial.webp",

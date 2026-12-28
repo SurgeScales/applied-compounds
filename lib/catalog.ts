@@ -16,17 +16,30 @@ products.push({id:'tesamorelin-ipamorelin',name:'Tesamorelin + Ipamorelin',categ
 for(const product of products){product.image='/images/products/'+product.id+'.webp';product.imageSize=null;}
 products.find(p=>p.id==='retatrutide-reference-material')!.description='Triple-agonist GLP-1 research peptide studied for metabolic, appetite-regulation, and glycemic-control pathways.';
 products.find(p=>p.id==='tirzepatide-reference-material')!.description='Dual GIP/GLP-1 receptor agonist studied for metabolic and glycemic-control research.';
-export const catalog = products.filter(p=>!p.addon);
+products.find(p=>p.id==='bpc-157-ghk-cu-tb-500-research-blend')!.description='BPC-157, GHK-Cu and TB-500 research blend studied for skin, collagen, and connective-tissue pathways.';
+products.find(p=>p.id==='bpc-157-tb-500-kpv-research-blend')!.description='BPC-157, TB-500, KPV and GHK-Cu research blend studied for gut, skin, and anti-inflammatory pathways.';
+/** Product ids delisted for every visitor (published in config/catalog-overrides.json). Hidden products keep their stock, prices, orders and admin rows. */
+export const publishedHiddenIds:string[]=[...((published as {hidden?:string[]}).hidden??[])];
+let hiddenSet=new Set<string>(publishedHiddenIds);
+export const isHiddenProduct=(id:string)=>hiddenSet.has(id);
+/** Hidden ids after this browser's admin changes: published list, plus local hides, minus local unhides. */
+export function effectiveHiddenIds(local:{hiddenProducts?:string[];shownProducts?:string[]}={}){const shown=new Set(local.shownProducts??[]);return [...new Set([...publishedHiddenIds,...(local.hiddenProducts??[])])].filter(id=>!shown.has(id));}
+export const catalog = products.filter(p=>!p.addon&&!hiddenSet.has(p.id));
 let injectedCustomIds=new Set<string>();
 /** Keeps `products`/`catalog` in sync with browser-admin-added products and hidden (delisted) ids. Mutates in place so existing imports see the change. */
 export function syncCustomCatalog(customProducts:Product[]=[],hiddenIds:string[]=[]){
  for(const id of injectedCustomIds){if(!customProducts.some(p=>p.id===id)){const i=products.findIndex(p=>p.id===id);if(i>=0)products.splice(i,1);}}
  injectedCustomIds=new Set(customProducts.map(p=>p.id));
  for(const cp of customProducts){const i=products.findIndex(p=>p.id===cp.id);if(i>=0)products[i]=cp;else products.push(cp);}
- catalog.length=0;catalog.push(...products.filter(p=>!p.addon&&!hiddenIds.includes(p.id)));
+ hiddenSet=new Set(hiddenIds);
+ catalog.length=0;catalog.push(...products.filter(p=>!p.addon&&!hiddenSet.has(p.id)));
+ refreshFeatured();
 }
-export const featuredIds = [ghk.id,'retatrutide-reference-material','tirzepatide-reference-material','bpc-157-analytical-reference-standard','semaglutide-reference-material','tb-500-reference-material'];
-export const featured = featuredIds.map(id=>products.find(p=>p.id===id)!);
+export const featuredIds = ['tirzepatide-reference-material','bpc-157-ghk-cu-tb-500-research-blend','bpc-157-tb-500-kpv-research-blend','nad-plus-reference-material','cjc-1295-ipamorelin-blend-reference-material','tb-500-reference-material',ghk.id,'retatrutide-reference-material','bpc-157-analytical-reference-standard','semaglutide-reference-material'];
+/** Up to six featured materials: listed priorities first, skipping hidden ones, then other listed materials. */
+export const featured:Product[] = [];
+function refreshFeatured(){const picks=featuredIds.map(id=>catalog.find(p=>p.id===id)).filter((p):p is Product=>!!p);for(const p of catalog)if(picks.length<6&&!picks.includes(p))picks.push(p);featured.length=0;featured.push(...picks.slice(0,6));}
+refreshFeatured();
 export const featuredRank=(id:string)=>{const index=featuredIds.indexOf(id);return index<0?999:index;};
 /** Sum of every mg quantity in a size string ("5/5mg" -> 10). Returns null for sizes with no mg component (pre-made mL solutions). */
 const totalMg=(size:string):number|null=>{if(/ml/i.test(size))return null;const nums=size.match(/[\d.]+/g);if(!nums)return null;const sum=nums.reduce((n,v)=>n+parseFloat(v),0);return sum>0?sum:null;};
@@ -46,4 +59,6 @@ export const bundles = [
   {id:'discovery-set',name:'The discovery set',description:'MOTS-C and Tesamorelin + Ipamorelin, selected in one step.',items:[{id:mots.id,size:'10mg'},{id:'tesamorelin-ipamorelin',size:'6/2mg'}]},
   {id:'laboratory-trio',name:'The laboratory trio',description:'Three reference materials for your collection.',items:[{id:ghk.id,size:'50mg'},{id:mots.id,size:'10mg'},{id:blend.id,size:'5/5mg'}]},
 ];
+/** Collections whose materials are all currently listed. */
+export const visibleBundles=()=>bundles.filter(b=>b.items.every(item=>!hiddenSet.has(item.id)&&products.some(p=>p.id===item.id)));
 export const routes = [...new Set(['products','shop','bundles','documentation','research','quality','shipping-payment','faq','about','contact','cart','checkout','order-confirmation','login','register','forgot-password','reset-password','verify-email','account','account/orders','account/addresses','account/certificates','account/settings','account/affiliate','affiliate-program','newsletter/unsubscribe','newsletter/resubscribe','legal/privacy','legal/terms','legal/returns','legal/shipping','legal/disclaimer','legal/research-use','studio',...products.flatMap(p=>[p.id,p.slug!,...(p.aliases??[])].map(slug=>'products/'+slug)),...bundles.map(b=>'bundles/'+b.id)])];

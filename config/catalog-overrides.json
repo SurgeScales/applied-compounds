@@ -1,7 +1,81 @@
 {
   "products": {
-    "retatrutide-reference-material": {"name":"Retatrutide","slug":"retatrutide","aliases":["retatrutide-reference-material","ac-rt","pg-rt"]},
-    "tirzepatide-reference-material": {"name":"Tirzepatide","slug":"tirzepatide","aliases":["tirzepatide-reference-material","ac-trz","pg-trz"]}
+    "retatrutide-reference-material": {
+      "name": "Retatrutide",
+      "slug": "retatrutide",
+      "aliases": [
+        "retatrutide-reference-material",
+        "ac-rt",
+        "pg-rt"
+      ]
+    },
+    "tirzepatide-reference-material": {
+      "name": "Tirzepatide",
+      "slug": "tirzepatide",
+      "aliases": [
+        "tirzepatide-reference-material",
+        "ac-trz",
+        "pg-trz"
+      ]
+    },
+    "bpc-157-ghk-cu-tb-500-research-blend": {
+      "name": "GLOW",
+      "slug": "glow",
+      "aliases": [
+        "bpc-157-ghk-cu-tb-500-research-blend",
+        "bpc-157-ghk-cu-tb-500"
+      ]
+    },
+    "bpc-157-tb-500-kpv-research-blend": {
+      "name": "KLOW",
+      "slug": "klow",
+      "aliases": [
+        "bpc-157-tb-500-kpv-research-blend",
+        "bpc-157-tb-500-kpv-ghk-cu"
+      ]
+    },
+    "melanotan-ii-analytical-reference-standard": {
+      "name": "Melanotan II (MT2)",
+      "slug": "melanotan-ii",
+      "aliases": [
+        "melanotan-ii-analytical-reference-standard",
+        "mt2",
+        "mt-2"
+      ]
+    },
+    "cjc-1295-ipamorelin-blend-reference-material": {
+      "name": "CJC-1295 / Ipamorelin",
+      "slug": "cjc-1295-ipamorelin",
+      "aliases": [
+        "cjc-1295-ipamorelin-blend-reference-material"
+      ]
+    }
   },
-  "prices": {}
+  "prices": {},
+  "hidden": [
+    "retatrutide-reference-material",
+    "semaglutide-reference-material",
+    "pt-141-reference-material",
+    "ss-31-reference-material",
+    "cjc-1295-dac-reference-material",
+    "cagrilintide-analytical-reference-standard",
+    "bpc-157-analytical-reference-standard",
+    "ghk-cu-analytical-reference-standard",
+    "thymosin-alpha-1-analytical-reference-standard",
+    "kpv-analytical-reference-standard",
+    "igf-1-lr3-reference-material",
+    "tesamorelin-reference-material",
+    "ipamorelin-analytical-reference-standard",
+    "semax-selank-blend-reference-material",
+    "epithalon-analytical-reference-standard",
+    "melanotan-i-afamelanotide-analytical-reference-standard",
+    "mots-c-analytical-reference-standard",
+    "glutathione-gsh-analytical-reference-standard",
+    "bpc-157-tb-500-research-blend",
+    "adamax-research-material",
+    "pt-141-solution-reference-material",
+    "semax-solution-reference-material",
+    "selank-solution-reference-material",
+    "tesamorelin-ipamorelin"
+  ]
 }

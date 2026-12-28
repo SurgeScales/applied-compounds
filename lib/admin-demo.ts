@@ -3,7 +3,7 @@
    before operating a real store. Amounts in admin inventory/orders are dollars; catalog,
    storefront orders, protection and affiliate balances use integer cents. */
 import {brand} from '@/config/brand';
-import {products,baseProductDetails,publishedCatalog,featuredRank,Product} from './catalog';
+import {products,baseProductDetails,publishedCatalog,publishedHiddenIds,effectiveHiddenIds,featuredRank,Product} from './catalog';
 import {stockKey,stockOf,normalizeCart} from './commerce';
 import {basePrices,applyDemoSettings,slugFromName} from './demo-settings';
 import {ALL_PERMISSIONS} from './admin-types';
@@ -94,7 +94,7 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
    if(next.catalogSlug){data.stock[stockKey(next.catalogSlug,next.catalogUnitSize)]=next.stock;if(body.price!==undefined)a.prices[stockKey(next.catalogSlug,next.catalogUnitSize)]=Math.round(next.price*100);}
    commit(data);return response({product:next});
   }
-  if(route==='catalog-export'&&method==='GET')return response({catalog:{products:{...publishedCatalog.products,...(a.productDetails??{})},prices:{...publishedCatalog.prices,...a.prices}}});
+  if(route==='catalog-export'&&method==='GET')return response({catalog:{products:{...publishedCatalog.products,...(a.productDetails??{})},prices:{...publishedCatalog.prices,...a.prices},hidden:effectiveHiddenIds(a).sort()}});
   if(route==='catalog-details'){
    if(method!=='PATCH')fail('Unsupported product details operation.');
    const product=products.find(p=>p.id===body.id);if(!product)fail('Unknown catalog product.');
@@ -115,7 +115,7 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
    commit(data);return response({rows:priceRows(data),saved,removed});
   }
   if(route==='catalog-products'){
-   if(method==='GET')return response({custom:a.customProducts??[],hidden:a.hiddenProducts??[]});
+   if(method==='GET')return response({custom:a.customProducts??[],hidden:effectiveHiddenIds(a)});
    if(method==='POST'){
     if(!(options.body instanceof FormData))fail('Enter the material details.');
     const f=options.body as FormData,value=(key:string)=>String(f.get(key)||'').trim();
@@ -145,9 +145,10 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
    }
    if(method==='PATCH'){
     const id=body.id;if(!products.some(p=>p.id===id))fail('Unknown material.');
-    const hidden=new Set<string>(a.hiddenProducts??[]);
-    if(body.hidden)hidden.add(id);else hidden.delete(id);
-    a.hiddenProducts=[...hidden];commit(data);return response({ok:true});
+    const hidden=new Set<string>(a.hiddenProducts??[]),shown=new Set<string>(a.shownProducts??[]);
+    if(body.hidden){shown.delete(id);if(!publishedHiddenIds.includes(id))hidden.add(id);}
+    else{hidden.delete(id);if(publishedHiddenIds.includes(id))shown.add(id);}
+    a.hiddenProducts=[...hidden];a.shownProducts=[...shown];commit(data);return response({ok:true,hidden:effectiveHiddenIds(a)});
    }
    if(method==='DELETE'){
     const id=body.id||url.searchParams.get('id');
@@ -155,7 +156,7 @@ export async function adminDemoRequest(input:string,options:RequestInit={}):Prom
     if(allOrders(data).some(o=>!o.voided&&o.items.some((l:Row)=>l.catalogSlug===id)))fail('This material is used by an active order. Hide it instead of removing it.');
     a.customProducts=(a.customProducts??[]).filter((p:Product)=>p.id!==id);
     a.inventory=a.inventory.filter((row:Row)=>row.catalogSlug!==id);
-    a.hiddenProducts=(a.hiddenProducts??[]).filter((hid:string)=>hid!==id);
+    a.hiddenProducts=(a.hiddenProducts??[]).filter((hid:string)=>hid!==id);a.shownProducts=(a.shownProducts??[]).filter((hid:string)=>hid!==id);
     commit(data);return response({ok:true});
    }
    fail('Unsupported catalog product operation.');

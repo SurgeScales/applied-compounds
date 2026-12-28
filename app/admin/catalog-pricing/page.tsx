@@ -57,6 +57,7 @@ export default function CatalogPricingPage() {
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
   const [showAdd, setShowAdd] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [view, setView] = useState<"all" | "listed" | "hidden">("all");
 
   const rowKey = (row: PriceRow) => `${row.slug}::${row.unitSize}`;
 
@@ -98,15 +99,21 @@ export default function CatalogPricingPage() {
     );
   }, [rows, search]);
 
+  const productIds = useMemo(() => [...new Set(rows.map((row) => row.slug))], [rows]);
+  const hiddenCount = productIds.filter((id) => hiddenIds.includes(id)).length;
+  const listedCount = productIds.length - hiddenCount;
+
   const groups = useMemo(() => {
     const map = new Map<string, PriceRow[]>();
     for (const row of filtered) {
+      const hidden = hiddenIds.includes(row.slug);
+      if ((view === "listed" && hidden) || (view === "hidden" && !hidden)) continue;
       const label = row.slug;
       if (!map.has(label)) map.set(label, []);
       map.get(label)!.push(row);
     }
     return [...map.entries()];
-  }, [filtered]);
+  }, [filtered, hiddenIds, view]);
 
   const pendingCount = Object.keys(edited).length;
 
@@ -192,8 +199,23 @@ export default function CatalogPricingPage() {
           <p className="text-xs text-slate-600 leading-relaxed">
             Edit product names, website URLs, and prices across the storefront.
             Changes apply in this browser preview. Product names and URLs can change while inventory, orders, and certificates remain linked.
+            Use Hide and Unhide to choose which materials appear on the storefront; hidden materials keep their stock, prices and order history.
             All compounds remain labeled Reference Material. Image labels are managed separately.
           </p>
+        </div>
+
+        <div role="group" aria-label="Storefront visibility" className="inline-flex rounded-lg border border-[#ebe6dc] bg-[#ffffff]/80 p-1 gap-1">
+          {([["all", `All (${productIds.length})`], ["listed", `On storefront (${listedCount})`], ["hidden", `Hidden (${hiddenCount})`]] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={view === key}
+              onClick={() => setView(key)}
+              className={`h-8 px-3 rounded-md text-xs font-medium transition-colors ${view === key ? "bg-[#f6f3ee] text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
@@ -248,15 +270,16 @@ export default function CatalogPricingPage() {
                   <DollarSign size={14} className="text-blue-700" />
                   <h2 className="text-sm font-semibold text-slate-800">{groupRows[0].name}</h2>
                   <span className="text-[10px] text-slate-500">Reference Material</span>
-                  {isHidden ? <span className="text-[10px] text-amber-700 font-medium">Hidden from storefront</span> : null}
+                  {isHidden ? <span className="text-[10px] text-amber-700 font-medium">Hidden from storefront</span> : <span className="text-[10px] text-emerald-700 font-medium">On storefront</span>}
                   <button
                     type="button"
                     onClick={() => toggleHidden(label, !isHidden)}
+                    aria-label={`${isHidden ? "Unhide" : "Hide"} ${groupRows[0].name}`}
                     disabled={togglingId === label}
                     className="ml-auto inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-[#ebe6dc] text-[11px] text-slate-600 hover:bg-[#f6f3ee] disabled:opacity-40"
                   >
                     {isHidden ? <Eye size={12} /> : <EyeOff size={12} />}
-                    {isHidden ? "Restore" : "Hide"}
+                    {isHidden ? "Unhide" : "Hide"}
                   </button>
                 </div>
                 <ProductIdentityEditor id={groupRows[0].slug} name={groupRows[0].name} urlSlug={groupRows[0].urlSlug} onSaved={detail=>setRows(current=>current.map(row=>row.slug===detail.id?{...row,name:detail.name,shortName:detail.name,urlSlug:detail.urlSlug}:row))}/>

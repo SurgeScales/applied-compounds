@@ -57,6 +57,8 @@ GHK-Cu, **Retatrutide**, and **Tirzepatide** are featured first. Every compound 
 
 In **Admin → Catalog & Pricing**, edit the product name and website URL, then choose **Save name & URL**. The URL automatically follows the name unless you edit it manually or turn off that option. Changes update the local storefront, page heading, browser title, and product links while preserving internal product IDs, stock, saved selections, prices, historical orders and COA links. Invalid or duplicate URLs, including another product’s earlier URLs, are rejected. Printed text in product photos is separate from the editable display name.
 
+Use the **All / On storefront / Hidden** filter and each product's **Hide** or **Unhide** button to choose which materials are listed. Hidden materials keep their stock, prices and order history; their product pages show a "not currently listed" notice. The published hidden list lives under `hidden` in `config/catalog-overrides.json`.
+
 To publish these local edits for all visitors, choose **Export catalog changes**, replace `config/catalog-overrides.json` with the downloaded file, then rebuild and deploy the branch. This export includes names, URLs, earlier aliases and prices only; it excludes customer information, orders, credentials, and other browser data. Rebuilding generates static pages for new and earlier URLs, including updated page titles and canonical URLs. Unpublished local aliases can render through the browser demo’s not-found fallback, but still have a 404 response until rebuilt. They are not published URLs yet.
 
 ## Admin preview

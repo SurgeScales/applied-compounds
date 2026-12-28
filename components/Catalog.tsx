@@ -23,7 +23,7 @@ export function CatalogPage(){const {data}=useStore();const [query,setQuery]=use
     <aside className="shop-sidebar">
       <div className="shop-sidebar-head"><p className="eyebrow"><span className="signal-dot"/> THE MATERIAL INDEX / {catalog.length} REFERENCES</p><h1>Considered materials. <span>Endless possibility.</span></h1></div>
       <label className="search-field shop-sidebar-search"><Search size={18}/><input aria-label="Search by name, abbreviation, or product code" placeholder="Search by name or code" value={query} onChange={e=>setQuery(e.target.value)}/></label>
-      <nav className="shop-sidebar-categories" aria-label="Material category">{['All materials','Single compounds','Blends','Solutions'].map(label=><button key={label} aria-pressed={category===label} onClick={()=>setCategory(label)}>{label}</button>)}</nav>
+      <nav className="shop-sidebar-categories" aria-label="Material category">{['All materials','Single compounds','Blends','Solutions'].filter(label=>label==='All materials'||catalog.some(p=>p.category===label)).map(label=><button key={label} aria-pressed={category===label} onClick={()=>setCategory(label)}>{label}</button>)}</nav>
       <label className="sort-field shop-sidebar-size">Size<select aria-label="Filter by size" value={sizeFilter} onChange={e=>setSizeFilter(e.target.value)}><option value="">All sizes</option>{allSizes.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
       <label className="check-label shop-sidebar-check"><input type="checkbox" checked={availability} onChange={e=>setAvailability(e.target.checked)}/> In stock only</label>
       <button className="text-button shop-sidebar-check" aria-pressed={saved} onClick={()=>setSaved(!saved)}><Heart size={15}/> Saved{saved?' ✓':''}</button>
