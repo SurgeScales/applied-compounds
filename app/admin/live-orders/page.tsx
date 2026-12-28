@@ -6,8 +6,7 @@ import { ExternalLink } from 'lucide-react';
 type OrderItem = { product_id: string; variant_size: string; product_name: string; quantity: number; unit_price_cents: number };
 type Order = { order_number: string; status: string; customer_email: string; customer_name: string; subtotal_cents: number; shipping_cents: number; total_cents: number; quickbooks_payment_link: string | null; payment_method?: 'ach' | 'zelle' | 'venmo'; created_at: string; items: OrderItem[] };
 
-const STATUSES = ['awaiting_invoice', 'invoiced', 'awaiting_payment', 'paid', 'fulfilled', 'cancelled'] as const;
-const STATUS_LABELS: Record<string, string> = { awaiting_invoice: 'Awaiting invoice', invoiced: 'Invoice sent', awaiting_payment: 'Awaiting Zelle/Venmo payment', paid: 'Paid', fulfilled: 'Shipped', cancelled: 'Cancelled' };
+const STATUS_LABELS: Record<string, string> = { awaiting_invoice: 'Invoice not sent yet', invoiced: 'Invoice sent, not paid yet', awaiting_payment: 'Waiting on Zelle/Venmo payment', paid: 'Paid (confirmed by QuickBooks)', approved: 'Approved', fulfilled: 'Shipped', cancelled: 'Cancelled' };
 const money = (cents: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
 
 export default function LiveOrdersPage() {
@@ -15,6 +14,7 @@ export default function LiveOrdersPage() {
   const [configured, setConfigured] = useState(true);
   const [authRequired, setAuthRequired] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState<string | null>(null);
 
   const load = () => {
     setLoading(true);
@@ -22,10 +22,14 @@ export default function LiveOrdersPage() {
   };
   useEffect(load, []);
 
-  const updateStatus = async (orderNumber: string, status: string) => {
-    await fetch('/api/admin/live-orders', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNumber, status }) });
-    load();
+  const act = async (orderNumber: string, body: Record<string, string>) => {
+    setBusy(orderNumber);
+    await fetch('/api/admin/live-orders', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderNumber, ...body }) });
+    await load();
+    setBusy(null);
   };
+  const approve = (orderNumber: string) => act(orderNumber, { action: 'approve' });
+  const updateStatus = (orderNumber: string, status: string) => act(orderNumber, { status });
 
   return (
     <AdminShell title="Orders" subtitle="Every real order placed on your website" live>
@@ -44,11 +48,7 @@ export default function LiveOrdersPage() {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <strong>{money(order.total_cents)}</strong>
-                  <div>
-                    <select value={order.status} onChange={e => updateStatus(order.order_number, e.target.value)}>
-                      {STATUSES.map(s => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
-                    </select>
-                  </div>
+                  <div className="muted">{STATUS_LABELS[order.status] ?? order.status}</div>
                 </div>
               </div>
               <ul style={{ marginTop: 8 }}>
@@ -57,6 +57,17 @@ export default function LiveOrdersPage() {
               {order.quickbooks_payment_link && (
                 <a href={order.quickbooks_payment_link} target="_blank" rel="noreferrer" className="text-link">View QuickBooks invoice <ExternalLink size={14} /></a>
               )}
+              <div className="row" style={{ marginTop: 12, gap: 10 }}>
+                {!['approved', 'fulfilled', 'cancelled'].includes(order.status) && (
+                  <>
+                    <button className="button" disabled={busy === order.order_number} onClick={() => approve(order.order_number)}>Approve</button>
+                    <button className="text-link" disabled={busy === order.order_number} onClick={() => updateStatus(order.order_number, 'cancelled')}>Cancel order</button>
+                  </>
+                )}
+                {order.status === 'approved' && (
+                  <button className="button" disabled={busy === order.order_number} onClick={() => updateStatus(order.order_number, 'fulfilled')}>Mark as shipped</button>
+                )}
+              </div>
             </div>
           ))}
         </div>

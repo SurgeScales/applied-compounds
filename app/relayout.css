@@ -73,7 +73,7 @@
 .product-card{border-radius:14px;transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out),border-color 220ms ease}
 .product-card:hover{transform:translateY(-4px);box-shadow:0 20px 36px -22px rgba(18,53,48,.28);border-color:#cfe4de}
 .card-code{background:#ffffffd9;backdrop-filter:blur(3px);padding:4px 9px;border-radius:999px;font-weight:650;letter-spacing:.06em;box-shadow:0 2px 6px rgba(18,53,48,.08)}
-.card-price strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-price strong{flex-shrink:0;white-space:nowrap}
 .card-explore{flex-shrink:0}
 .quick-add{border-radius:999px;font-weight:650;flex-shrink:0}
 @media(min-width:1151px){.quick-add{padding-inline:16px}}

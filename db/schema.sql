@@ -66,7 +66,10 @@ create table if not exists addresses (
   created_at timestamptz not null default now()
 );
 
--- status: ACH orders: awaiting_invoice -> invoiced -> paid -> fulfilled; Zelle/Venmo orders: awaiting_payment -> paid -> fulfilled (either can be cancelled before paid)
+-- status: ACH orders: awaiting_invoice -> invoiced -> (paid, set automatically once QuickBooks confirms) -> approved -> fulfilled
+-- Zelle/Venmo orders: awaiting_payment -> approved -> fulfilled (either can be cancelled before approved)
+-- 'approved' is set only by the admin clicking Approve in /admin/live-orders, once they've personally checked the payment
+-- arrived — the same single action for every payment method. It's the hand-off point to ShipStation (lib/shipstation.ts).
 create table if not exists orders (
   id uuid primary key default gen_random_uuid(),
   order_number text not null unique,
